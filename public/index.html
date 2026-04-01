@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BruceWayneOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0a0a0f;--ink2:#3a3a4a;--ink3:#8888a0;--ink4:#b8b8cc;
@@ -23,7 +23,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:13px;scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;...};background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body{font-family:'Plus+Jakarta+Sans',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden}
 ::selection{background:var(--blue-pale);color:var(--blue)}
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -369,34 +369,100 @@ input[type=range]:focus{box-shadow:none}
 </div>
 <!-- PREDICTIONS -->
 <div class="tab-pane" id="tab-predictions">
+
+  <!-- LIVE RATES BANNER -->
+  <div style="background:var(--ink);border-radius:var(--r);padding:14px 20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:0">
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Hook→Reply</div>
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r1">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r1-raw">live</div>
+    </div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Reply→Pivot</div>
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r2">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r2-raw">live</div>
+    </div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Pivot→Loom</div>
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r3">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r3-raw">live</div>
+    </div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Loom→Call</div>
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r4">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r4-raw">live</div>
+    </div>
+    <div style="text-align:center;padding:0 12px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Call→Close</div>
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r5">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r5-raw">live</div>
+    </div>
+  </div>
+
+  <!-- PARAMETERS + SUMMARY -->
   <div class="g2b" style="margin-bottom:16px">
     <div class="card">
       <div class="sec-label">Outreach Parameters</div>
       <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">DMs per day</span><span class="pred-row-val" id="v-dms">30</span></div><input type="range" min="5" max="100" value="30" id="pred-dms" oninput="updatePreds()"></div>
       <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Campaign days</span><span class="pred-row-val" id="v-days">30</span></div><input type="range" min="7" max="90" value="30" id="pred-days" oninput="updatePreds()"></div>
       <div class="divider"></div>
-      <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Avg deal size (USD)</span><span class="pred-row-val" id="v-deal">$2,000</span></div><input type="range" min="500" max="10000" step="250" value="2000" id="pred-deal" oninput="updatePreds()"></div>
-      <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Your rev share (%)</span><span class="pred-row-val" id="v-share">20%</span></div><input type="range" min="5" max="50" value="20" id="pred-share" oninput="updatePreds()"></div>
-      <div style="background:var(--green-pale);border:1px solid rgba(0,204,136,.2);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;color:#00aa66;margin-top:4px">Assumes: 16% reply&#8594;50% pivot&#8594;loom&#8594;50% loom&#8594;call&#8594;50% close</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;font-family:'JetBrains Mono',monospace">Revenue Model</div>
+      <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Setup fee per client</span><span class="pred-row-val" id="v-setup">$2,000</span></div><input type="range" min="0" max="5000" step="250" value="2000" id="pred-setup" oninput="updatePreds()"></div>
+      <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Client monthly revenue</span><span class="pred-row-val" id="v-clientrev">$10,000</span></div><input type="range" min="1000" max="100000" step="1000" value="10000" id="pred-clientrev" oninput="updatePreds()"></div>
+      <div class="pred-slider-row"><div class="pred-row-header"><span class="pred-row-label">Your rev share (%)</span><span class="pred-row-val" id="v-share">20%</span></div><input type="range" min="5" max="40" value="20" id="pred-share" oninput="updatePreds()"></div>
+      <div style="background:var(--blue-pale);border:1px solid rgba(26,26,255,.12);border-radius:var(--r-sm);padding:10px 12px;font-size:11px;color:var(--blue);margin-top:4px">
+        Uses your <strong>live conversion rates</strong> from real outreach data — updates automatically as you close more deals.
+      </div>
     </div>
     <div>
-      <div class="g2" style="margin-bottom:14px">
+      <div class="g2" style="margin-bottom:12px">
         <div class="stat-card" style="--accent:var(--ink3)"><div class="stat-label">Total DMs</div><div class="stat-value" id="pv-dms">900</div></div>
-        <div class="stat-card" style="--accent:var(--blue)"><div class="stat-label">Replies expected</div><div class="stat-value" id="pv-replies">144</div></div>
-        <div class="stat-card" style="--accent:var(--amber)"><div class="stat-label">Looms sent</div><div class="stat-value" id="pv-looms">72</div></div>
-        <div class="stat-card" style="--accent:var(--green)"><div class="stat-label">Clients closed</div><div class="stat-value" id="pv-closes">18</div></div>
+        <div class="stat-card" style="--accent:var(--blue)"><div class="stat-label">Expected replies</div><div class="stat-value" id="pv-replies">—</div></div>
+        <div class="stat-card" style="--accent:var(--amber)"><div class="stat-label">Looms sent</div><div class="stat-value" id="pv-looms">—</div></div>
+        <div class="stat-card" style="--accent:var(--green)"><div class="stat-label">Clients closed</div><div class="stat-value" id="pv-closes">—</div></div>
+      </div>
+      <!-- REVENUE BREAKDOWN -->
+      <div class="card" style="margin-bottom:12px;padding:14px 16px">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-family:'JetBrains Mono',monospace">Revenue Breakdown per Client</div>
+        <div style="display:flex;gap:0;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden">
+          <div style="flex:1;padding:10px 12px;border-right:1px solid var(--line)">
+            <div style="font-size:9px;color:var(--ink3);font-family:'JetBrains Mono',monospace;margin-bottom:3px">Setup fee</div>
+            <div style="font-size:16px;font-weight:800;color:var(--ink)" id="per-setup">$2,000</div>
+            <div style="font-size:9px;color:var(--ink3)">one-time</div>
+          </div>
+          <div style="flex:1;padding:10px 12px;border-right:1px solid var(--line)">
+            <div style="font-size:9px;color:var(--ink3);font-family:'JetBrains Mono',monospace;margin-bottom:3px">Rev share/mo</div>
+            <div style="font-size:16px;font-weight:800;color:var(--blue)" id="per-revshare">$2,000</div>
+            <div style="font-size:9px;color:var(--ink3)">recurring</div>
+          </div>
+          <div style="flex:1;padding:10px 12px">
+            <div style="font-size:9px;color:var(--ink3);font-family:'JetBrains Mono',monospace;margin-bottom:3px">Year 1 total</div>
+            <div style="font-size:16px;font-weight:800;color:var(--green)" id="per-year1">$26,000</div>
+            <div style="font-size:9px;color:var(--ink3)">per client</div>
+          </div>
+        </div>
       </div>
       <div class="g3">
-        <div class="rev-card"><div class="rev-label">Weekly</div><div class="rev-value" id="pv-weekly">$1,860</div></div>
-        <div class="rev-card"><div class="rev-label">Monthly</div><div class="rev-value" id="pv-monthly">$7,200</div></div>
-        <div class="rev-card"><div class="rev-label">Yearly x12</div><div class="rev-value" id="pv-yearly">$86,400</div></div>
+        <div class="rev-card"><div class="rev-label">Setup revenue</div><div class="rev-value" id="pv-setup-total">$0</div></div>
+        <div class="rev-card"><div class="rev-label">Monthly recurring</div><div class="rev-value" id="pv-monthly">$0</div></div>
+        <div class="rev-card"><div class="rev-label">Year 1 projected</div><div class="rev-value" id="pv-yearly">$0</div></div>
       </div>
     </div>
   </div>
+
+  <!-- CHARTS ROW 1 -->
   <div class="g2" style="margin-bottom:16px">
-    <div class="card"><div class="sec-label">Funnel Drop-off</div><div class="chart-wrap" style="height:200px"><canvas id="chart-funnel"></canvas></div></div>
-    <div class="card"><div class="sec-label">Cumulative Revenue (8 weeks)</div><div class="chart-wrap" style="height:200px"><canvas id="chart-revenue"></canvas></div></div>
+    <div class="card">
+      <div class="sec-label">Projected Funnel (your real rates)</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="chart-funnel"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="sec-label">Revenue Growth (setup + rev share, 12 weeks)</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="chart-revenue"></canvas></div>
+    </div>
   </div>
+
+  <!-- CHARTS ROW 2 -->
   <div class="g2" style="margin-bottom:16px">
     <div class="card">
       <div class="sec-label">Live Pipeline Composition</div>
@@ -405,8 +471,25 @@ input[type=range]:focus{box-shadow:none}
         <div id="donut-legend" style="flex:1"></div>
       </div>
     </div>
-    <div class="card"><div class="sec-label">Niche Performance</div><div class="chart-wrap" style="height:180px"><canvas id="chart-niche"></canvas></div></div>
+    <div class="card">
+      <div class="sec-label">Niche Performance (hooked / replied / pivoted)</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="chart-niche"></canvas></div>
+    </div>
   </div>
+
+  <!-- CHARTS ROW 3 -->
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="sec-label">Conversion rate at each stage</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="chart-rates"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="sec-label">Clients needed to hit revenue targets</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="chart-targets"></canvas></div>
+    </div>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
   <div class="card">
     <div class="sec-label" id="sched-label">Weekly Schedule at 30 DMs/day</div>
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px" id="day-grid"></div>
@@ -651,29 +734,171 @@ function renderPivotHistory(){
   if(!pivotHistory.length){el.innerHTML=`<div style="text-align:center;padding:20px;color:var(--ink3);font-size:12px">No pivots yet.</div>`;return;}
   el.innerHTML=pivotHistory.slice(0,10).map(e=>`<div class="hist-item"><div class="hist-meta"><span class="hist-handle">@${e.handle||"unknown"}</span><span class="hist-date">${new Date(e.ts).toLocaleDateString()}</span></div><div style="font-size:10px;color:var(--ink3);margin-bottom:4px">Gap: ${e.gap}</div><div class="hist-text">${e.pivot}<button class="copy-btn" onclick="cp(this.parentNode.childNodes[0].textContent.trim())">Copy</button></div></div>`).join("");
 }
+// ── LIVE RATES (calculated from real state) ───────────────────────────────────
+function getLiveRates(){
+  const s=getStats();
+  return{
+    r1:s.hs>0?s.hr/s.hs:0,         // hook->reply
+    r2:s.hr>0?s.ps/s.hr:0,         // reply->pivot
+    r3:s.ps>0?s.ls/s.ps:0,         // pivot->loom
+    r4:s.ls>0?s.cb/s.ls:0,         // loom->call
+    r5:s.cb>0?s.cl/s.cb:0,         // call->close
+    hs:s.hs,hr:s.hr,ps:s.ps,ls:s.ls,cb:s.cb,cl:s.cl
+  };
+}
+function pct(r){return r>0?(r*100).toFixed(1)+"%":"—";}
+function fmtRate(r){
+  if(r<=0)return{txt:"—",color:"rgba(255,255,255,.3)"};
+  const t=r*100;
+  const color=t>=30?"#00cc88":t>=15?"#ff9900":"#ff3355";
+  return{txt:t.toFixed(1)+"%",color};
+}
+
 function updatePreds(){
-  const dms=+document.getElementById("pred-dms").value,days=+document.getElementById("pred-days").value,deal=+document.getElementById("pred-deal").value,share=+document.getElementById("pred-share").value;
-  document.getElementById("v-dms").textContent=dms;document.getElementById("v-days").textContent=days;document.getElementById("v-deal").textContent="$"+deal.toLocaleString();document.getElementById("v-share").textContent=share+"%";
-  const total=dms*days,replies=Math.round(total*.16),looms=Math.round(replies*.5),calls=Math.round(looms*.5),closes=Math.round(calls*.5),monthly=closes*deal*(share/100);
-  document.getElementById("pv-dms").textContent=total.toLocaleString();document.getElementById("pv-replies").textContent=replies.toLocaleString();document.getElementById("pv-looms").textContent=looms.toLocaleString();document.getElementById("pv-closes").textContent=closes.toLocaleString();
-  document.getElementById("pv-weekly").textContent="$"+Math.round(monthly/4.3).toLocaleString();document.getElementById("pv-monthly").textContent="$"+Math.round(monthly).toLocaleString();document.getElementById("pv-yearly").textContent="$"+Math.round(monthly*12).toLocaleString();
+  const dms=+document.getElementById("pred-dms").value;
+  const days=+document.getElementById("pred-days").value;
+  const setup=+document.getElementById("pred-setup").value;
+  const clientRev=+document.getElementById("pred-clientrev").value;
+  const share=+document.getElementById("pred-share").value;
+
+  document.getElementById("v-dms").textContent=dms;
+  document.getElementById("v-days").textContent=days;
+  document.getElementById("v-setup").textContent="$"+setup.toLocaleString();
+  document.getElementById("v-clientrev").textContent="$"+clientRev.toLocaleString();
+  document.getElementById("v-share").textContent=share+"%";
+
+  // Live rates from real data
+  const rates=getLiveRates();
+  const rateLabels=[
+    {id:"live-r1",rawId:"live-r1-raw",r:rates.r1,a:rates.hs,b:rates.hr},
+    {id:"live-r2",rawId:"live-r2-raw",r:rates.r2,a:rates.hr,b:rates.ps},
+    {id:"live-r3",rawId:"live-r3-raw",r:rates.r3,a:rates.ps,b:rates.ls},
+    {id:"live-r4",rawId:"live-r4-raw",r:rates.r4,a:rates.ls,b:rates.cb},
+    {id:"live-r5",rawId:"live-r5-raw",r:rates.r5,a:rates.cb,b:rates.cl},
+  ];
+  rateLabels.forEach(({id,rawId,r,a,b})=>{
+    const {txt,color}=fmtRate(r);
+    document.getElementById(id).textContent=txt;
+    document.getElementById(id).style.color=color;
+    document.getElementById(rawId).textContent=a>0?`${b}/${a}`:"no data";
+  });
+
+  // Projected funnel using LIVE rates (fallback to benchmarks if no data)
+  const total=dms*days;
+  const useR1=rates.hs>=5?rates.r1:.16;
+  const useR2=rates.hr>=3?rates.r2:.80;
+  const useR3=rates.ps>=3?rates.r3:.15;
+  const useR4=rates.ls>=1?rates.r4:.50;
+  const useR5=rates.cb>=1?rates.r5:.50;
+
+  const projReplies=Math.round(total*useR1);
+  const projPivots=Math.round(projReplies*useR2);
+  const projLooms=Math.round(projPivots*useR3);
+  const projCalls=Math.round(projLooms*useR4);
+  const projCloses=Math.round(projCalls*useR5);
+
+  document.getElementById("pv-dms").textContent=total.toLocaleString();
+  document.getElementById("pv-replies").textContent=projReplies.toLocaleString();
+  document.getElementById("pv-looms").textContent=projLooms.toLocaleString();
+  document.getElementById("pv-closes").textContent=projCloses.toLocaleString();
+
+  // Revenue model: setup fee (one-time) + rev share (recurring monthly)
+  const revSharePerClient=clientRev*(share/100);
+  const perClientYear1=setup+(revSharePerClient*12);
+  document.getElementById("per-setup").textContent="$"+setup.toLocaleString();
+  document.getElementById("per-revshare").textContent="$"+Math.round(revSharePerClient).toLocaleString();
+  document.getElementById("per-year1").textContent="$"+Math.round(perClientYear1).toLocaleString();
+
+  const totalSetup=projCloses*setup;
+  const monthlyRecurring=projCloses*revSharePerClient;
+  const year1Total=totalSetup+(monthlyRecurring*12);
+
+  document.getElementById("pv-setup-total").textContent="$"+Math.round(totalSetup).toLocaleString();
+  document.getElementById("pv-monthly").textContent="$"+Math.round(monthlyRecurring).toLocaleString();
+  document.getElementById("pv-yearly").textContent="$"+Math.round(year1Total).toLocaleString();
+
   document.getElementById("sched-label").textContent="Weekly Schedule at "+dms+" DMs/day";
   document.getElementById("day-grid").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<div class="day-box ${i<5?"active":""}"><div class="day-name">${d}</div><div class="day-count">${i<5?dms:0}</div></div>`).join("");
-  if(typeof Chart!=="undefined"){drawFunnelChart(total,replies,looms,calls,closes);drawRevenueChart(dms,deal,share);}
+
+  if(typeof Chart!=="undefined"){
+    drawFunnelChart(total,projReplies,projLooms,projCalls,projCloses);
+    drawRevenueChart(dms,setup,clientRev,share,useR1,useR3,useR4,useR5);
+    drawRatesChart(rates);
+    drawTargetsChart(setup,clientRev,share);
+  }
 }
+
 function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
 function drawFunnelChart(total,replies,looms,calls,closes){
   destroyChart("funnel");
   const ctx=document.getElementById("chart-funnel");if(!ctx)return;
-  charts.funnel=new Chart(ctx,{type:"bar",data:{labels:["DMs Sent","Replies","Looms","Calls","Closed"],datasets:[{data:[total,replies,looms,calls,closes],backgroundColor:["rgba(26,26,255,.1)","rgba(0,204,136,.1)","rgba(255,153,0,.1)","rgba(136,68,255,.1)","rgba(0,204,136,.2)"],borderColor:["rgba(26,26,255,.7)","rgba(0,204,136,.7)","rgba(255,153,0,.7)","rgba(136,68,255,.7)","rgba(0,204,136,1)"],borderWidth:1.5,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>" "+ctx.raw.toLocaleString()+" leads"}}},scales:{x:{grid:{display:false},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"}},y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"},beginAtZero:true}}}});
+  const MONO={family:"JetBrains Mono",size:10};
+  charts.funnel=new Chart(ctx,{
+    type:"bar",
+    data:{
+      labels:["DMs Sent","Replies","Looms","Calls","Closed"],
+      datasets:[{
+        data:[total,replies,looms,calls,closes],
+        backgroundColor:["rgba(26,26,255,.1)","rgba(0,204,136,.1)","rgba(255,153,0,.1)","rgba(136,68,255,.1)","rgba(0,204,136,.25)"],
+        borderColor:["rgba(26,26,255,.8)","rgba(0,204,136,.8)","rgba(255,153,0,.8)","rgba(136,68,255,.8)","rgba(0,204,136,1)"],
+        borderWidth:1.5,borderRadius:6
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" "+c.raw.toLocaleString()+" leads"}}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:MONO,color:"#8888a0"}},
+        y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:MONO,color:"#8888a0"},beginAtZero:true}
+      }
+    }
+  });
 }
-function drawRevenueChart(dms,deal,share){
+
+function drawRevenueChart(dms,setup,clientRev,share,r1,r3,r4,r5){
   destroyChart("revenue");
   const ctx=document.getElementById("chart-revenue");if(!ctx)return;
-  const labels=Array.from({length:8},(_,i)=>"W"+(i+1));
-  const data=labels.map((_,i)=>{const d=dms*7*(i+1);const c=Math.round(d*.16*.5*.5*.5);return Math.round(c*deal*(share/100));});
-  charts.revenue=new Chart(ctx,{type:"line",data:{labels,datasets:[{label:"Revenue",data,fill:true,backgroundColor:"rgba(26,26,255,.05)",borderColor:"rgba(26,26,255,.7)",borderWidth:2,pointBackgroundColor:"rgba(26,26,255,.9)",pointRadius:4,pointHoverRadius:6,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>" $"+ctx.raw.toLocaleString()}}},scales:{x:{grid:{display:false},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"}},y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"},beginAtZero:true,callback:v=>"$"+Math.round(v).toLocaleString()}}}});
+  const MONO={family:"JetBrains Mono",size:10};
+  const labels=Array.from({length:12},(_,i)=>"W"+(i+1));
+  const revShare=clientRev*(share/100);
+  // Each week adds new closes; those clients then generate recurring rev share every subsequent week
+  let totalSetup=0,recurringClients=0;
+  const setupData=[],recurringData=[],totalData=[];
+  labels.forEach((_,i)=>{
+    const weekDMs=dms*7;
+    const weekCloses=Math.round(weekDMs*r1*r3*r4*r5);
+    totalSetup+=weekCloses*setup;
+    recurringClients+=weekCloses;
+    const weekRecurring=recurringClients*(revShare/4.3); // weekly recurring
+    setupData.push(Math.round(totalSetup));
+    recurringData.push(Math.round(recurringClients*revShare));
+    totalData.push(Math.round(totalSetup+(recurringClients*revShare*(i+1))));
+  });
+  charts.revenue=new Chart(ctx,{
+    type:"line",
+    data:{
+      labels,
+      datasets:[
+        {label:"Setup fees",data:setupData,fill:false,borderColor:"rgba(26,26,255,.7)",borderWidth:2,pointRadius:3,tension:.4,borderDash:[4,3]},
+        {label:"Rev share (MRR)",data:recurringData,fill:true,backgroundColor:"rgba(0,204,136,.08)",borderColor:"rgba(0,204,136,.8)",borderWidth:2,pointRadius:3,tension:.4},
+        {label:"Total accumulated",data:totalData,fill:false,borderColor:"rgba(136,68,255,.7)",borderWidth:2,pointRadius:3,tension:.4},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:"bottom",labels:{font:MONO,boxWidth:8,padding:10,color:"#8888a0"}},
+        tooltip:{callbacks:{label:c=>" $"+c.raw.toLocaleString()}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:MONO,color:"#8888a0"}},
+        y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:MONO,color:"#8888a0"},beginAtZero:true,callback:v=>"$"+Math.round(v).toLocaleString()}
+      }
+    }
+  });
 }
+
 function drawDonutChart(){
   destroyChart("donut");
   const ctx=document.getElementById("chart-donut");if(!ctx)return;
@@ -681,16 +906,97 @@ function drawDonutChart(){
   const labels=["Hook","Reply","Pivot","Loom","Call","Closed","No Int.","Unqual.","Unsent"];
   const vals=[s.hs-s.hr,s.hr-s.ps,s.ps-s.ls,s.ls-s.cb,s.cb-s.cl,s.cl,s.ni,s.uq,s.total-s.hs-s.ni-s.uq].map(v=>Math.max(0,v));
   const colors=["#8888a0","#00aacc","#1a1aff","#ff9900","#8844ff","#00cc88","#ff3355","#ff6600","#e8e8f0"];
-  charts.donut=new Chart(ctx,{type:"doughnut",data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:"#fff",hoverBorderWidth:0}]},options:{responsive:false,cutout:"68%",plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw}`}}}}});
+  charts.donut=new Chart(ctx,{
+    type:"doughnut",
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:"#fff",hoverBorderWidth:0}]},
+    options:{responsive:false,cutout:"68%",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}
+  });
   document.getElementById("donut-legend").innerHTML=labels.map((l,i)=>vals[i]>0?`<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:9px;height:9px;border-radius:2px;background:${colors[i]};flex-shrink:0"></div><span style="font-size:11px;color:var(--ink2);font-weight:600">${l}</span><span style="font-size:11px;color:var(--ink3);margin-left:auto;font-family:JetBrains Mono,monospace">${vals[i]}</span></div>`:"").join("");
 }
+
 function drawNicheChart(){
   destroyChart("niche");
   const ctx=document.getElementById("chart-niche");if(!ctx)return;
+  const MONO={family:"JetBrains Mono",size:10};
   const niches=["trading","fba","fitness","real estate","general"];
   const colors=["rgba(26,26,255,.7)","rgba(0,204,136,.7)","rgba(255,153,0,.7)","rgba(255,51,85,.7)","rgba(136,68,255,.7)"];
-  const data=niches.map(niche=>{const lx=LEADS.filter(([h,f,n])=>n===niche);return{total:lx.length,hooked:lx.filter(([h])=>getRow(h)[0]).length,replied:lx.filter(([h])=>getRow(h)[1]).length,pivoted:lx.filter(([h])=>getRow(h)[2]).length};});
-  charts.niche=new Chart(ctx,{type:"bar",data:{labels:niches.map(n=>n.charAt(0).toUpperCase()+n.slice(1)),datasets:[{label:"Hooked",data:data.map(d=>d.hooked),backgroundColor:colors.map(c=>c.replace(".7",".15")),borderColor:colors,borderWidth:1.5,borderRadius:4},{label:"Replied",data:data.map(d=>d.replied),backgroundColor:colors.map(c=>c.replace(".7",".35")),borderColor:colors,borderWidth:1.5,borderRadius:4},{label:"Pivoted",data:data.map(d=>d.pivoted),backgroundColor:colors.map(c=>c.replace(".7",".6")),borderColor:colors,borderWidth:1.5,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{font:{family:"JetBrains Mono",size:9},boxWidth:8,padding:12,color:"#8888a0"}}},scales:{x:{grid:{display:false},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"}},y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:{family:"JetBrains Mono",size:10},color:"#8888a0"},beginAtZero:true}}}});
+  const data=niches.map(niche=>{
+    const lx=LEADS.filter(([h,f,n])=>n===niche);
+    return{hooked:lx.filter(([h])=>getRow(h)[0]).length,replied:lx.filter(([h])=>getRow(h)[1]).length,pivoted:lx.filter(([h])=>getRow(h)[2]).length};
+  });
+  charts.niche=new Chart(ctx,{
+    type:"bar",
+    data:{
+      labels:niches.map(n=>n.charAt(0).toUpperCase()+n.slice(1)),
+      datasets:[
+        {label:"Hooked",data:data.map(d=>d.hooked),backgroundColor:colors.map(c=>c.replace(".7",".15")),borderColor:colors,borderWidth:1.5,borderRadius:4},
+        {label:"Replied",data:data.map(d=>d.replied),backgroundColor:colors.map(c=>c.replace(".7",".35")),borderColor:colors,borderWidth:1.5,borderRadius:4},
+        {label:"Pivoted",data:data.map(d=>d.pivoted),backgroundColor:colors.map(c=>c.replace(".7",".6")),borderColor:colors,borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:"bottom",labels:{font:MONO,boxWidth:8,padding:10,color:"#8888a0"}}},
+      scales:{x:{grid:{display:false},ticks:{font:MONO,color:"#8888a0"}},y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:MONO,color:"#8888a0"},beginAtZero:true}}
+    }
+  });
+}
+
+function drawRatesChart(rates){
+  destroyChart("rates");
+  const ctx=document.getElementById("chart-rates");if(!ctx)return;
+  const MONO={family:"JetBrains Mono",size:10};
+  const labels=["Hook→Reply","Reply→Pivot","Pivot→Loom","Loom→Call","Call→Close"];
+  const benchmarks=[16,80,15,50,50];
+  const actual=[rates.r1,rates.r2,rates.r3,rates.r4,rates.r5].map(r=>+(r*100).toFixed(1));
+  charts.rates=new Chart(ctx,{
+    type:"bar",
+    data:{
+      labels,
+      datasets:[
+        {label:"Your rate %",data:actual,backgroundColor:actual.map((v,i)=>v>=benchmarks[i]?"rgba(0,204,136,.3)":v>=benchmarks[i]*.6?"rgba(255,153,0,.3)":"rgba(255,51,85,.25)"),borderColor:actual.map((v,i)=>v>=benchmarks[i]?"rgba(0,204,136,.9)":v>=benchmarks[i]*.6?"rgba(255,153,0,.9)":"rgba(255,51,85,.9)"),borderWidth:1.5,borderRadius:5},
+        {label:"Benchmark %",data:benchmarks,backgroundColor:"rgba(0,0,0,0)",borderColor:"rgba(0,0,0,.15)",borderWidth:1.5,borderRadius:5,borderDash:[4,3],type:"bar"}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:"bottom",labels:{font:MONO,boxWidth:8,padding:10,color:"#8888a0"}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}%`}}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:MONO,color:"#8888a0"}},
+        y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:MONO,color:"#8888a0"},beginAtZero:true,callback:v=>v+"%",max:100}
+      }
+    }
+  });
+}
+
+function drawTargetsChart(setup,clientRev,share){
+  destroyChart("targets");
+  const ctx=document.getElementById("chart-targets");if(!ctx)return;
+  const MONO={family:"JetBrains Mono",size:10};
+  const revShare=clientRev*(share/100);
+  const targets=[5000,10000,20000,50000,100000];
+  // Clients needed for MRR target (recurring only)
+  const clientsForMRR=targets.map(t=>Math.ceil(t/revShare));
+  // Clients needed if including setup (year 1 total)
+  const clientsYear1=targets.map(t=>Math.ceil(t/(setup+revShare*12)));
+  charts.targets=new Chart(ctx,{
+    type:"bar",
+    data:{
+      labels:targets.map(t=>"$"+t.toLocaleString()),
+      datasets:[
+        {label:"Clients for MRR target",data:clientsForMRR,backgroundColor:"rgba(26,26,255,.15)",borderColor:"rgba(26,26,255,.7)",borderWidth:1.5,borderRadius:5},
+        {label:"Clients for Year 1 target",data:clientsYear1,backgroundColor:"rgba(0,204,136,.15)",borderColor:"rgba(0,204,136,.7)",borderWidth:1.5,borderRadius:5}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:"bottom",labels:{font:MONO,boxWidth:8,padding:10,color:"#8888a0"}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw} clients`}}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:MONO,color:"#8888a0"}},
+        y:{grid:{color:"rgba(0,0,0,.04)"},ticks:{font:MONO,color:"#8888a0"},beginAtZero:true,callback:v=>v+" clients"}
+      }
+    }
+  });
 }
 function exportData(){
   const full={};LEADS.forEach(([h])=>{full[h]=getRow(h);});
@@ -706,7 +1012,7 @@ function importData(e){
 function switchTab(name,btn){
   document.querySelectorAll(".tab-pane").forEach(t=>t.classList.remove("on"));document.querySelectorAll(".nav-tab").forEach(b=>b.classList.remove("on"));
   document.getElementById("tab-"+name).classList.add("on");btn.classList.add("on");
-  if(name==="predictions"){setTimeout(()=>{const dms=+document.getElementById("pred-dms").value,days=+document.getElementById("pred-days").value,deal=+document.getElementById("pred-deal").value,share=+document.getElementById("pred-share").value,total=dms*days,r=Math.round(total*.16),l=Math.round(r*.5),c=Math.round(l*.5),cl=Math.round(c*.5);drawFunnelChart(total,r,l,c,cl);drawRevenueChart(dms,deal,share);drawDonutChart();drawNicheChart();},80);}
+  if(name==="predictions"){setTimeout(()=>{updatePreds();drawDonutChart();drawNicheChart();},80);}
 }
 function cp(text){navigator.clipboard?.writeText(text).catch(()=>{});}
 function showErr(id,msg){const el=document.getElementById(id);el.textContent=msg;el.classList.add("on");}
@@ -714,7 +1020,7 @@ function hideErr(id){document.getElementById(id).classList.remove("on");}
 loadPersisted();
 document.getElementById("lead-badge").textContent=LEADS.length+" leads";
 initGapGrid();renderAll();updatePreds();
-setTimeout(()=>{drawDonutChart();drawNicheChart();},150);
+setTimeout(()=>{drawDonutChart();drawNicheChart();drawRatesChart(getLiveRates());drawTargetsChart(2000,10000,20);},150);
 </script>
 </body>
 </html>
