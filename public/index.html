@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BruceWayneOS</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F0EEE9;--white:#fff;--border:#E2DED5;--border-light:#F1F0EC;
+  --tx:#1A1814;--tx2:#6B6760;--tx3:#9E9B96;
+  --navy:#0F172A;--blue:#2563EB;--blue-light:#EFF6FF;--blue-border:#DBEAFE;
+  --green:#059669;--green-bg:#D1FAE5;--green-tx:#065F46;
+  --yellow-bg:#FEF3C7;--yellow-tx:#92400E;--yellow-border:#FDE68A;
+  --red:#DC2626;--red-bg:#FEE2E2;--red-tx:#991B1B;--red-border:#FECACA;
+  --purple:#8B5CF6;--amber:#F59E0B;
+}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);font-size:13px;min-height:100vh}
+
+/* NAV */
+#nav{background:var(--navy);border-bottom:1px solid #1e293b;padding:0 20px;height:52px;display:flex;align-items:center;position:sticky;top:0;z-index:200;gap:4px}
+.logo{width:32px;height:32px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-text{font-weight:800;font-size:13px;color:#F1F5F9;margin:0 12px 0 8px}
+.nav-div{width:1px;height:24px;background:#1e293b;margin:0 4px}
+.nav-btn{padding:0 12px;height:52px;cursor:pointer;color:#64748B;font-weight:400;font-size:12px;border:none;border-bottom:2px solid transparent;background:none;font-family:inherit;white-space:nowrap;transition:all .12s}
+.nav-btn.active{color:#F1F5F9;font-weight:600;border-bottom:2px solid #3B82F6}
+.nav-spacer{flex:1}
+#save-status{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-right:8px}
+.lead-count{font-size:10px;color:#64748B}
+
+/* CONTENT */
+#content{padding:20px 20px 60px;max-width:1200px;margin:0 auto}
+.tab{display:none}.tab.active{display:block}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;border-top-width:3px;border-top-style:solid}
+.card-dark{background:var(--navy);border-radius:12px;padding:18px 20px}
+
+/* GRID */
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-2-asym{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* TYPOGRAPHY */
+.section-label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--tx2);margin-bottom:12px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3);display:block;margin-bottom:5px}
+.mono{font-family:'DM Mono',monospace}
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* FORM */
+input[type=text],textarea,select{width:100%;background:var(--white);border:1px solid #D4D0C8;color:var(--tx);font-family:system-ui,sans-serif;font-size:13px;padding:9px 12px;border-radius:8px;outline:none;transition:border-color .12s}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--tx)}
+textarea{resize:vertical;line-height:1.5}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=file]{display:none}
+
+/* BUTTONS */
+.btn{border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .12s;border:1px solid transparent}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:#1e293b}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1d4ed8}
+.btn-ghost{background:var(--white);color:var(--tx);border-color:#D4D0C8}
+.btn-ghost:hover{background:#F8F9FC}
+.btn-full{width:100%;justify-content:center;padding:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.badge-green{background:var(--green-bg);color:var(--green-tx)}
+.badge-blue{background:#DBEAFE;color:#1E40AF}
+.badge-yellow{background:var(--yellow-bg);color:var(--yellow-tx)}
+.badge-red{background:var(--red-bg);color:var(--red-tx)}
+.badge-gray{background:#F1F5F9;color:#374151}
+
+/* FUNNEL BAR */
+.funnel-bar-wrap{height:6px;background:#F1F5F9;border-radius:3px;overflow:hidden;margin-top:4px}
+.funnel-bar{height:100%;border-radius:3px;transition:width .6s}
+
+/* TABLE */
+.leads-table{width:100%;border-collapse:collapse;font-size:12px}
+.leads-table th{text-align:left;padding:9px 8px;font-weight:600;color:var(--tx2);font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);background:#F8F9FC}
+.leads-table th:first-child{padding-left:14px}
+.leads-table td{padding:7px 8px;border-bottom:1px solid var(--border-light)}
+.leads-table td:first-child{padding-left:14px;font-weight:600}
+.leads-table tr:nth-child(even) td{background:#FAFAFA}
+.leads-table tr:hover td{background:#F0F9FF}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+
+/* CHECKBOX */
+.cb{display:inline-block;width:17px;height:17px;border:1.5px solid #D4D0C8;border-radius:4px;cursor:pointer;position:relative;background:var(--white);transition:all .12s;vertical-align:middle;flex-shrink:0}
+.cb.checked{background:#52B788;border-color:#52B788}
+.cb.checked::after{content:'';position:absolute;left:4px;top:0;width:5px;height:9px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg)}
+.cb.cb-x.checked{background:var(--red-bg);border-color:var(--red)}
+.cb.cb-x.checked::after{content:'✕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:var(--red);border:none;width:auto;height:auto}
+
+/* STAGE BADGE */
+.stage{display:inline-block;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:600}
+
+/* PANEL */
+#panel-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:499}
+#panel-overlay.open{display:block}
+#lead-panel{position:fixed;top:0;right:-440px;bottom:0;width:420px;background:var(--white);border-left:1px solid var(--border);z-index:500;overflow-y:auto;box-shadow:-4px 0 20px rgba(0,0,0,.08);transition:right .25s ease}
+#lead-panel.open{right:0}
+.panel-header{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--white);z-index:10}
+.panel-close{background:#F1F5F9;border:none;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+
+/* FUNNEL STAGE DOTS */
+.stage-dot{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:700;transition:all .12s;flex-direction:column;gap:2px}
+
+/* FU GRID */
+.fu-grid{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fu-item{text-align:center}
+.fu-label{font-size:8px;color:var(--tx3);margin-top:2px}
+
+/* GAP GRID */
+.gap-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.gap-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:9px 11px;cursor:pointer;transition:all .1s}
+.gap-card:hover{border-color:#D4D0C8;background:#F8F9FC}
+.gap-card.selected{background:var(--blue-light);border-color:var(--blue)}
+.gap-title{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.gap-desc{font-size:10px;color:var(--tx3)}
+.gap-card.selected .gap-title{color:#1E40AF}
+
+/* OUTPUT BOXES */
+.out-box{background:#F8FAFF;border:1px solid var(--blue-border);border-radius:10px;padding:14px 16px;position:relative;font-family:'DM Mono',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;padding-right:70px}
+.copy-btn{position:absolute;top:10px;right:10px;background:#F1F5F9;border:1px solid var(--border);color:var(--tx2);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px;cursor:pointer;transition:all .12s}
+.copy-btn:hover{background:var(--border)}
+
+/* LOADING SPINNER */
+.spinner{display:inline-block;width:12px;height:12px;border:1.5px solid var(--border);border-top-color:var(--tx);border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ERROR */
+.error-box{font-size:12px;color:var(--red);background:var(--red-bg);border:1px solid var(--red-border);padding:8px 12px;border-radius:8px;margin-top:8px;display:none}
+.error-box.show{display:block}
+
+/* HISTORY ITEM */
+.hist-item{border-bottom:1px solid var(--border-light);padding-bottom:10px;margin-bottom:10px}
+.hist-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hist-handle{font-size:11px;font-weight:600;color:var(--tx)}
+.hist-date{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace}
+.hist-gap{font-size:11px;color:var(--tx2);margin-bottom:4px}
+.hist-text{font-family:'DM Mono',monospace;font-size:11px;color:var(--tx);line-height:1.6;background:#F8F9FC;border-radius:6px;padding:7px 9px;position:relative;padding-right:60px}
+
+/* FOLLOWUP CARDS */
+.fu-card{background:#F8F9FC;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.fu-card-title{font-weight:600;font-size:11px;color:#374151;margin-bottom:6px}
+.fu-msg-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}
+.fu-msg-row:last-child{border-bottom:none}
+.fu-msg{font-family:'DM Mono',monospace;font-size:12px;color:var(--tx)}
+.fu-lead-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-light)}
+
+/* PREDICTIONS */
+.pred-slider-row{margin-bottom:16px}
+.pred-slider-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.rev-box{background:#F8FAFF;border:1px solid var(--blue-border);border-radius:10px;padding:12px 14px;text-align:center}
+.rev-label{font-size:10px;color:#6B7280;margin-bottom:4px}
+.rev-value{font-size:18px;font-weight:800;color:#1E40AF}
+.day-box{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;padding:10px 8px;text-align:center}
+.day-box.off{background:#F8F9FC;border-color:var(--border)}
+.day-name{font-size:11px;font-weight:600;color:#0369A1;margin-bottom:4px}
+.day-box.off .day-name{color:var(--tx3)}
+.day-count{font-size:16px;font-weight:800;color:var(--navy)}
+.day-box.off .day-count{color:#D4D0C8}
+
+/* LOOM SECTION */
+.loom-section{margin-bottom:12px}
+.loom-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:4px}
+.loom-section-text{font-size:12px;color:var(--tx);line-height:1.6;background:#F8F9FC;border-radius:8px;padding:9px 11px}
+
+/* SOPS */
+.sop-card{background:#F8F9FC;border-radius:8px;padding:12px 14px}
+.sop-title{font-weight:600;font-size:11px;color:#374151;margin-bottom:8px}
+.sop-item{font-size:11px;color:var(--tx2);margin-bottom:5px;padding-left:12px;position:relative}
+.sop-item::before{content:'·';position:absolute;left:0;top:2px;color:var(--blue);font-weight:700}
+
+/* ALERT BANNERS */
+.alert-green{background:linear-gradient(135deg,var(--navy),#1E3A5F);border-radius:12px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.alert-dot{width:8px;height:8px;border-radius:50%;background:#52B788;flex-shrink:0}
+.alert-text{font-weight:600;font-size:12px;color:#E2E8F0}
+.banned-check{padding:8px 12px;background:var(--yellow-bg);border:1px solid var(--yellow-border);border-radius:8px;font-size:11px;color:var(--yellow-tx);margin-top:8px}
+
+/* ACTION LIST */
+.action-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F8F9FC}
+.action-row:last-child{border-bottom:none}
+.action-label{font-size:12px;color:#64748B}
+.action-val{font-weight:700;font-size:15px}
+.action-val.warn{color:#EF4444}
+.action-val.ok{color:var(--green)}
+
+/* BENCHMARK */
+.bench-row{margin-bottom:14px}
+.bench-header{display:flex;justify-content:space-between;margin-bottom:4px}
+.bench-label{font-size:11px;color:#CBD5E1}
+.bench-bar-bg{height:4px;background:#1E293B;border-radius:2px;overflow:hidden}
+.bench-bar{height:100%;border-radius:2px}
+.bench-target{font-size:9px;color:#475569;margin-top:2px}
+
+/* NICHE ROW */
+.niche-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #F8F9FC}
+.niche-label{font-size:12px;color:#64748B;text-transform:capitalize}
+.niche-right{display:flex;align-items:center;gap:8px}
+.niche-count{font-size:10px;color:var(--tx3)}
+.niche-bar-bg{width:80px;height:4px;background:#F1F5F9;border-radius:2px;overflow:hidden}
+.niche-bar{height:100%;background:var(--blue);border-radius:2px}
+
+/* GAP RESULT */
+.gap-result-title{font-weight:700;font-size:14px;color:var(--tx);margin-bottom:10px}
+.gap-result-badges{display:flex;gap:8px;margin-bottom:10px}
+.gap-explanation{font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:10px}
+.gap-hook-box{background:var(--blue-light);border:1px solid var(--blue-border);border-radius:8px;padding:10px 12px}
+.gap-hook-label{font-size:10px;font-weight:600;color:#6B6760;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.gap-hook-text{font-family:'DM Mono',monospace;font-size:12px;color:var(--tx);line-height:1.6}
+
+@media(max-width:700px){
+  .grid-6{grid-template-columns:repeat(3,1fr)}
+  .grid-2,.grid-2-asym{grid-template-columns:1fr}
+  .gap-grid{grid-template-columns:1fr}
+  #lead-panel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div id="nav">
+  <div class="logo">🦇</div>
+  <div class="logo-text">BruceWayneOS</div>
+  <div class="nav-div"></div>
+  <button class="nav-btn active" onclick="switchTab('dashboard',this)">📊 Dashboard</button>
+  <button class="nav-btn" onclick="switchTab('tracker',this)">🗂 Tracker</button>
+  <button class="nav-btn" onclick="switchTab('followups',this)">⏰ Follow-ups</button>
+  <button class="nav-btn" onclick="switchTab('pivot',this)">🧠 Pivot Builder</button>
+  <button class="nav-btn" onclick="switchTab('predictions',this)">📈 Predictions</button>
+  <div class="nav-spacer"></div>
+  <span id="save-status" style="color:#10B981">● Saved</span>
+  <span class="lead-count" id="lead-count"></span>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+  <!-- ══════════════════ DASHBOARD ══════════════════ -->
+  <div class="tab active" id="tab-dashboard">
+    <div class="alert-green"><div class="alert-dot"></div><span class="alert-text" id="diag-text">Loading...</span></div>
+    <div class="grid-6" id="stat-cards"></div>
+    <div class="grid-2-asym">
+      <div class="card">
+        <div class="section-label">Pipeline Funnel</div>
+        <div id="funnel-bars"></div>
+      </div>
+      <div class="card-dark">
+        <div class="section-label" style="color:#64748B">Conversion Benchmarks</div>
+        <div id="bench-rows"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-label">Action Queue</div>
+        <div id="action-list"></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Niche Breakdown</div>
+        <div id="niche-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TRACKER ══════════════════ -->
+  <div class="tab" id="tab-tracker">
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+      <input type="text" id="search-input" placeholder="Search handle..." style="width:200px" oninput="renderTracker()">
+      <div id="filter-btns" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" onclick="exportData()">💾 Export JSON</button>
+      <label class="btn btn-ghost" style="cursor:pointer">
+        📂 Import
+        <input type="file" accept=".json" onchange="importData(event)">
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th style="min-width:140px">Handle</th>
+            <th style="min-width:70px">Followers</th>
+            <th style="text-align:center">Hook</th>
+            <th style="text-align:center">Reply</th>
+            <th style="text-align:center">Pivot</th>
+            <th style="text-align:center">Loom</th>
+            <th style="text-align:center">Call</th>
+            <th style="text-align:center">Close</th>
+            <th style="text-align:center;color:#DC2626">No Int.</th>
+            <th style="min-width:80px">Stage</th>
+            <th style="min-width:120px">Notes</th>
+            <th style="text-align:center">Details</th>
+          </tr>
+        </thead>
+        <tbody id="tracker-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════ FOLLOW-UPS ══════════════════ -->
+  <div class="tab" id="tab-followups">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div class="section-label" style="margin:0">Pivot Follow-ups Needed</div>
+          <span class="badge badge-blue" id="pfu-count">0 leads</span>
+        </div>
+        <div class="fu-card">
+          <div class="fu-card-title">If Left on Delivered:</div>
+          <div class="fu-msg-row"><span class="fu-msg">"bumping this"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('bumping this')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"bumping, just say the word"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('bumping, just say the word')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"^ let me know"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('^ let me know')">Copy</button></div>
+          <div class="fu-card-title" style="margin-top:10px">If Left on Seen:</div>
+          <div class="fu-msg-row"><span class="fu-msg">"just give me a 'yes' and ill send it over"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp(&quot;just give me a 'yes' and ill send it over&quot;)">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"any interest in this"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('any interest in this')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"its only 3mins long, just say the word"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('its only 3mins long, just say the word')">Copy</button></div>
+        </div>
+        <div id="pfu-list"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div class="section-label" style="margin:0">Loom Follow-ups Needed</div>
+          <span class="badge badge-yellow" id="lfu-count">0 leads</span>
+        </div>
+        <div class="fu-card">
+          <div class="fu-card-title">If Left on Delivered:</div>
+          <div class="fu-msg-row"><span class="fu-msg">"bumping this"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('bumping this')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"bumping, peep when you have a sec"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('bumping, peep when you have a sec')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"yo yo did you have a sec to watch it"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('yo yo did you have a sec to watch it')">Copy</button></div>
+          <div class="fu-card-title" style="margin-top:10px">If Left on Seen:</div>
+          <div class="fu-msg-row"><span class="fu-msg">"did you get a chance to peep"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('did you get a chance to peep')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"peep when you have a sec, its only 3mins long"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('peep when you have a sec, its only 3mins long')">Copy</button></div>
+          <div class="fu-msg-row"><span class="fu-msg">"i think funnel is genius, lmk your thoughts"</span><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="cp('i think funnel is genius, lmk your thoughts')">Copy</button></div>
+        </div>
+        <div id="lfu-list"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Follow-Up Rules (SOP)</div>
+      <div class="grid-3">
+        <div class="sop-card">
+          <div class="sop-title">General Rules</div>
+          <div class="sop-item">Never follow up if they don't reply to initial hook DM</div>
+          <div class="sop-item">Follow up ONCE if no reply to pivot</div>
+          <div class="sop-item">Do multiple follow-ups after sending Loom</div>
+          <div class="sop-item">MAX 3 stacked messages from you — ever</div>
+          <div class="sop-item">Unsend + resend to bump without stacking</div>
+        </div>
+        <div class="sop-card">
+          <div class="sop-title">Tone Rules</div>
+          <div class="sop-item">Keep follow-ups casual — not desperate</div>
+          <div class="sop-item">Never stack beyond 3 messages total</div>
+          <div class="sop-item">Bump unsent DMs by unsending one and resending</div>
+          <div class="sop-item">You can't let the creator feel like you're chasing them</div>
+          <div class="sop-item">They aren't ignoring — they're just busy</div>
+        </div>
+        <div class="sop-card">
+          <div class="sop-title">After Loom Reply</div>
+          <div class="sop-item">If they ask a question — answer it</div>
+          <div class="sop-item">End with: "lmk when you're free to call in the next couple days"</div>
+          <div class="sop-item">Say WHEN not IF — assume the call is happening</div>
+          <div class="sop-item">1 day after no reply: "did you have a chance to peep"</div>
+          <div class="sop-item">Loom must be 8/10 min before sending</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ PIVOT BUILDER ══════════════════ -->
+  <div class="tab" id="tab-pivot">
+    <div class="grid-2">
+      <div>
+        <!-- PIVOT BUILDER -->
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-weight:700;font-size:13px;color:var(--tx);margin-bottom:16px">Build Pivot DM</div>
+          <div style="margin-bottom:14px"><span class="lbl">Creator handle</span><input type="text" id="pivot-handle" placeholder="e.g. @tradingwithkarl"></div>
+          <div style="margin-bottom:14px"><span class="lbl">Their reply to your hook</span><textarea id="pivot-reply" rows="2" placeholder="e.g. yeah been posting forex for 2 years, got a 1:1 program"></textarea></div>
+          <div style="margin-bottom:14px"><span class="lbl">What you observed on their page</span><textarea id="pivot-obs" rows="3" placeholder="e.g. calendly allows 14 days out, no VSL, bio link goes to linktree..."></textarea></div>
+          <div class="divider"></div>
+          <span class="lbl" style="margin-bottom:10px">Pick the gap — one only</span>
+          <div class="gap-grid" id="gap-grid"></div>
+          <div style="margin-bottom:14px"><span class="lbl">Or describe custom gap</span><textarea id="pivot-custom" rows="2" placeholder="e.g. sends ppl from YT to IG to DM 'mentor' — that's where everyone falls off..."></textarea></div>
+          <button class="btn btn-primary btn-full" id="pivot-btn" onclick="genPivot()">Generate Pivot</button>
+          <div class="error-box" id="pivot-err"></div>
+          <div id="pivot-out" style="display:none;margin-top:16px">
+            <div class="divider"></div>
+            <span class="lbl">Generated Pivot</span>
+            <div class="out-box" id="pivot-text"></div>
+            <button class="btn btn-ghost" style="margin-top:6px;font-size:10px" onclick="cp(document.getElementById('pivot-text').innerText)">Copy Pivot</button>
+            <div class="banned-check" id="banned-check"></div>
+          </div>
+        </div>
+
+        <!-- GAP IDENTIFIER -->
+        <div class="card">
+          <div style="font-weight:700;font-size:13px;color:var(--tx);margin-bottom:14px">Identify Gap</div>
+          <div style="margin-bottom:12px"><span class="lbl">Bio / link tree</span><textarea id="gap-bio" rows="2" placeholder="e.g. forex trader, DM to apply, link → calendly"></textarea></div>
+          <div style="margin-bottom:12px"><span class="lbl">What are they selling?</span><textarea id="gap-sell" rows="2" placeholder="e.g. $97 course, free discord, 1:1 at $500/mo"></textarea></div>
+          <div style="margin-bottom:12px"><span class="lbl">What happens on link click?</span><textarea id="gap-link" rows="2" placeholder="e.g. goes straight to calendly, no VSL, or broken"></textarea></div>
+          <div style="margin-bottom:12px"><span class="lbl">Content / observations</span><textarea id="gap-notes" rows="2" placeholder="e.g. posts 5x/week, pushes 1:1 but bio doesn't mention it..."></textarea></div>
+          <button class="btn btn-blue btn-full" id="gap-btn" onclick="idGap()">Identify the Gap</button>
+          <div class="error-box" id="gap-err"></div>
+          <div id="gap-out" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:14px">
+            <div class="gap-result-title" id="gap-title"></div>
+            <div class="gap-result-badges" id="gap-badges"></div>
+            <div class="gap-explanation" id="gap-explanation"></div>
+            <div class="gap-hook-box"><div class="gap-hook-label">Pivot hook suggestion</div><div class="gap-hook-text" id="gap-hook"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- LOOM OUTLINE -->
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-weight:700;font-size:13px;color:var(--tx);margin-bottom:14px">Loom Video Outline</div>
+          <div style="margin-bottom:12px"><span class="lbl">Creator handle</span><input type="text" id="loom-handle" placeholder="@handle"></div>
+          <div style="margin-bottom:12px"><span class="lbl">Gap identified</span><textarea id="loom-gap" rows="3" placeholder="Describe the main gap you found"></textarea></div>
+          <div style="margin-bottom:12px"><span class="lbl">Followers / reach</span><input type="text" id="loom-followers" placeholder="e.g. 50K followers, 200K views/week"></div>
+          <button class="btn btn-primary btn-full" id="loom-btn" onclick="genLoom()">Generate Loom Outline</button>
+          <div class="error-box" id="loom-err"></div>
+          <div id="loom-out" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:14px">
+            <div id="loom-sections"></div>
+            <div style="background:var(--yellow-bg);border:1px solid var(--yellow-border);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--yellow-tx)">
+              📹 After recording: Must be 8/10 min. Rename to creator's @. Drop in chat and tag Rage. Send as own message + "^ lmk your thoughts"
+            </div>
+          </div>
+        </div>
+
+        <!-- PIVOT HISTORY -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="font-weight:700;font-size:13px;color:var(--tx)">Pivot History</div>
+            <span class="badge badge-gray" id="hist-count">0</span>
+          </div>
+          <div id="pivot-history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ PREDICTIONS ══════════════════ -->
+  <div class="tab" id="tab-predictions">
+    <div class="grid-2" style="grid-template-columns:1fr 1.5fr">
+      <div class="card">
+        <div style="font-weight:700;font-size:13px;color:var(--tx);margin-bottom:16px">Outreach Parameters</div>
+        <div class="pred-slider-row">
+          <div class="pred-slider-header"><span class="lbl" style="margin:0">DMs per day</span><span style="font-size:13px;font-weight:700" id="pred-dms-val">30</span></div>
+          <input type="range" min="5" max="100" value="30" id="pred-dms" oninput="updatePreds()">
+        </div>
+        <div class="pred-slider-row">
+          <div class="pred-slider-header"><span class="lbl" style="margin:0">Campaign days</span><span style="font-size:13px;font-weight:700" id="pred-days-val">30</span></div>
+          <input type="range" min="7" max="90" value="30" id="pred-days" oninput="updatePreds()">
+        </div>
+        <div class="divider"></div>
+        <div class="pred-slider-row">
+          <div class="pred-slider-header"><span class="lbl" style="margin:0">Avg deal size (USD)</span><span style="font-size:13px;font-weight:700" id="pred-deal-val">$2,000</span></div>
+          <input type="range" min="500" max="10000" step="250" value="2000" id="pred-deal" oninput="updatePreds()">
+        </div>
+        <div class="pred-slider-row">
+          <div class="pred-slider-header"><span class="lbl" style="margin:0">Your rev share (%)</span><span style="font-size:13px;font-weight:700" id="pred-share-val">20%</span></div>
+          <input type="range" min="5" max="50" value="20" id="pred-share" oninput="updatePreds()">
+        </div>
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:10px 12px;font-size:11px;color:#065F46;margin-top:4px">
+          Assumes: 16% reply rate → 50% pivot→loom → 50% loom→call → 50% close rate
+        </div>
+      </div>
+      <div>
+        <div class="grid-2" style="margin-bottom:16px">
+          <div class="stat-card" style="border-top-color:#6B7280"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);margin-bottom:6px">✉️ Total DMs</div><div style="font-size:24px;font-weight:800;color:var(--navy)" id="pred-total-dms">900</div></div>
+          <div class="stat-card" style="border-top-color:#3B82F6"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);margin-bottom:6px">💬 Replies expected</div><div style="font-size:24px;font-weight:800;color:var(--navy)" id="pred-replies">144</div></div>
+          <div class="stat-card" style="border-top-color:#F59E0B"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);margin-bottom:6px">📺 Looms sent</div><div style="font-size:24px;font-weight:800;color:var(--navy)" id="pred-looms">72</div></div>
+          <div class="stat-card" style="border-top-color:#059669"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);margin-bottom:6px">🏆 Clients closed</div><div style="font-size:24px;font-weight:800;color:var(--navy)" id="pred-closes">18</div></div>
+        </div>
+        <div class="card">
+          <div class="section-label">Revenue Projections</div>
+          <div class="grid-3" style="margin-bottom:16px">
+            <div class="rev-box"><div class="rev-label">Weekly</div><div class="rev-value" id="pred-weekly">$1,860</div></div>
+            <div class="rev-box"><div class="rev-label">Monthly</div><div class="rev-value" id="pred-monthly">$7,200</div></div>
+            <div class="rev-box"><div class="rev-label">Yearly (×12)</div><div class="rev-value" id="pred-yearly">$86,400</div></div>
+          </div>
+          <div class="section-label">Funnel Volume</div>
+          <div id="pred-bars"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label" id="pred-schedule-title">Weekly Schedule at 30 DMs/day</div>
+      <div class="grid-3" style="grid-template-columns:repeat(7,1fr);gap:8px" id="pred-days-grid"></div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- LEAD DETAIL PANEL -->
+<div id="panel-overlay" onclick="closePanel()"></div>
+<div id="lead-panel">
+  <div class="panel-header">
+    <div>
+      <div style="font-weight:700;font-size:15px;color:var(--tx)" id="panel-handle">@handle</div>
+      <div style="font-size:11px;color:var(--tx3)" id="panel-meta">niche · followers</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="stage" id="panel-stage"></span>
+      <button class="panel-close" onclick="closePanel()">×</button>
+    </div>
+  </div>
+  <div style="padding:16px 18px">
+    <div class="section-label">Funnel Stage</div>
+    <div id="panel-stages" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+    <div class="divider"></div>
+    <div class="section-label">Pivot Follow-ups</div>
+    <div class="fu-grid" id="panel-pfu"></div>
+    <div class="section-label">Loom Follow-ups</div>
+    <div class="fu-grid" id="panel-lfu"></div>
+    <div class="divider"></div>
+    <div class="section-label">Notes</div>
+    <div id="panel-notes-fields"></div>
+    <div class="divider"></div>
+    <div class="section-label">Quick Actions</div>
+    <button class="btn btn-blue" style="width:100%;justify-content:center;padding:9px;margin-bottom:8px" onclick="openInPivot()">Open in Pivot Builder</button>
+    <a id="panel-ig-link" href="#" target="_blank" class="btn btn-ghost" style="width:100%;justify-content:center;padding:9px;text-decoration:none">View Instagram Profile ↗</a>
+  </div>
+</div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const LEADS = [["_drewtrades_",3.8,"trading"],["aaron.trades",14,"trading"],["adreeatrade",117,"trading"],["algo_trader",22,"trading"],["allday.fba",23,"fba"],["amntrading1",116,"trading"],["avaltrades",96,"trading"],["axel.trades",87,"trading"],["bbtradingofficial",3.7,"trading"],["brandontrades",53,"trading"],["cesartradesfx",14,"trading"],["chermane_trades",31,"trading"],["cinor_investments",26,"trading"],["claudia.trades",20,"trading"],["coachkcrypto",40,"trading"],["cryptogodjohn",270,"trading"],["daytradingaddict",157,"trading"],["dekmartrades_tradecaster",80,"trading"],["dukes.trading",26,"trading"],["emtradezz",13,"trading"],["felony_trades",63,"trading"],["fundedtradercoaching",20,"trading"],["fxlifestyleforex",49,"trading"],["fxtradewithpat",70,"trading"],["galatrades",18,"trading"],["hale.trades",61,"trading"],["huss.trades",31,"trading"],["mrktradingg",0,"trading"],["officialrnktrading",0,"trading"],["pjtradesnq",0,"trading"],["rampage_trades",0,"trading"],["the.real.trader.tom",0,"trading"],["tradingfanatic",0,"trading"],["1ecomfoo",0,"fba"],["_fbandrew",0,"fba"],["alexr.fba",0,"fba"],["amazonkingpin",0,"fba"],["amazonsellerssociety",0,"fba"],["ecombenji",0,"fba"],["ecombynico",0,"fba"],["ecomshayy",0,"fba"],["fba_dave",0,"fba"],["fbaplus",0,"fba"],["marv.fba",0,"fba"],["samuel_ecom",0,"fba"],["watchmedropship",0,"fba"],["amiebfit_",0,"fitness"],["coachmax_",0,"fitness"],["georgiegyms",0,"fitness"],["impactfitnesscoachingacademy",0,"fitness"],["jeffersonfitness",0,"fitness"],["mike_fitness_",0,"fitness"],["pearcetrains",0,"fitness"],["robo.profit",0,"fitness"],["thelookfitness",0,"fitness"],["tomcampcoaching",0,"fitness"],["vaughn.greathouse",0,"real estate"],["realpedrosouza",0,"general"],["therealjessevasquez",0,"general"],["scalewithdifaino",0,"general"],["abrahamcasallas",0,"general"],["adam4protit",0,"general"],["adav1a",0,"general"],["adriandimacs",0,"general"],["ajamesrol",0,"general"],["blackreign4",0,"general"],["brad.goh",0,"general"],["brandonparryyt",0,"general"],["bram.querido",0,"general"],["britthrrng",0,"general"],["calvintranofficial",0,"general"],["ceofirstlady",0,"general"],["cmg.kane",0,"general"],["davemanee",0,"general"],["digitalronel",0,"general"],["dnddav1d",0,"general"],["dylanwking",0,"general"],["ethandobbinsofficial",0,"general"],["fewobutler",0,"general"],["fernandosichieri",0,"general"],["2aussiethrifters",0,"general"],["5arley",0,"general"],["harryrchang",0,"general"],["hassanhaiderr1",103,"general"],["humzazafar",155,"general"],["iamkthompson",221,"general"],["inayahmcmillan",334,"general"],["its.arthur7",269,"general"],["j_a_cavalier",1141,"general"],["jackhneel",421,"general"],["jashustles",184,"general"],["jatznaran",243,"general"],["jonxpaul",160,"general"],["joovier_",420,"general"],["jacquelinevagar",354,"general"]];
+
+const INITIAL_STATE = {"_drewtrades_":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"aaron.trades":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"adreeatrade":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"algo_trader":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"allday.fba":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],"brandontrades":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"emtradezz":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"huss.trades":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"mrktradingg":[1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"pjtradesnq":[1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"thelookfitness":[1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0],"fba_dave":[1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"dylanwking":[1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"blackreign4":[1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]};
+
+const GAPS = {calendly_far:{l:"Calendly too far out",d:"7–14+ days → no-shows"},broken_link:{l:"Broken / 404 link",d:"Bio link or button dead"},no_highticket:{l:"No high-ticket offer",d:"Top buyers have nowhere to go"},no_qualify:{l:"No qualifying process",d:"Anyone books, no Typeform"},no_vsl:{l:"No context video / VSL",d:"Traffic hits calendar cold"},affiliate_only:{l:"Affiliate only",d:"No owned offer"},no_link_bio:{l:"No link in bio",d:"Audience has nowhere to go"},community_no_funnel:{l:"Community, no funnel",d:"Skool/Discord, no frontend"},slow_setter:{l:"Slow / no setter",d:"Leads opt in, hear nothing"},bio_mismatch:{l:"Bio vs content mismatch",d:"Content pushes X, bio → Y"},no_middle_tier:{l:"No middle-tier offer",d:"Gap between free and high-ticket"},traffic_no_direction:{l:"Traffic, no direction",d:"Views but no clear next step"}};
+
+const PIVOT_SYS = `You write Instagram DM pivot messages for a growth operator doing outbound outreach to content creators. The only goal of the pivot is to earn permission to send a Loom video.\n\nSTRUCTURE:\n1. Human bridge — 2-4 words matching energy of their reply. "reason i ask is" / "got it" / "makes sense" / "fair"\n2. One real observation — ONE specific thing noticed. Point out the gap calmly.\n3. Implication — one brief sentence on what this is costing them. "so most of them just stay viewers" / "that's where a lot of ppl fall off"\n4. Loom CTA — say video is ALREADY recorded. "shot a quick vid on it, cool if i send it here?" / "lmk and i'll send it"\n\nRULES:\n- NEVER use: "leaving money on the table", "on your end", "clear path", "quick win", "stack on top", "scale", "I help creators", "going to record"\n- ONE gap only. Never list multiple.\n- SHORT — 2-4 sentences max. Lowercase. Casual. Direct. No formatting.\n- Never explain the full play. Never pitch. Never sound like AI.\n\nOutput ONLY the raw DM. No explanation, no quotes, no labels.`;
+
+const GAP_SYS = `You are an expert at identifying funnel gaps for content creators. Given their bio, offers, and funnel observations, identify the single most important gap.\n\nRespond in JSON only:\n{"gap_title":"Short title (5 words max)","gap_type":"calendly_far|broken_link|no_highticket|no_qualify|no_vsl|affiliate_only|no_link_bio|community_no_funnel|slow_setter|bio_mismatch|no_middle_tier|traffic_no_direction","explanation":"2-3 sentences explaining what's wrong and why it matters","pivot_hook":"First sentence of the pivot DM (the gap callout)","severity":"high|medium|low"}`;
+
+const LOOM_SYS = `You write Loom video outlines for a growth operator reaching out to content creators. Create a structured outline for a 3-minute Loom video.\n\nRespond in JSON:\n{"hook":"Opening line (must call out a specific number or observation in first 3 seconds)","gap_callout":"One sentence calling out the specific gap","upside":"One sentence on what they're missing out on","case_study":"Brief case study mention","offer_concept":"What offer you'd launch for them and at what price point","what_you_need":"What you need from them (very little)","cta":"Closing CTA ending with 'lmk when you're free in the next couple days'"}`;
+
+const BANNED_WORDS = ["leaving money on the table","on your end","clear path","quick win","stack on top","scale","i help creators","going to record"];
+const FU_LABELS = ["48h","48h²","1W","2W","3W","3W²","3W³","3W⁴","3W⁵","3W⁶"];
+const STAGE_COLS = {0:"#6B7280",1:"#3B82F6",2:"#8B5CF6",13:"#F59E0B",24:"#EF4444",25:"#059669"};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let state = {}; // handle → [27 bits]
+let notes = {}; // handle → {reply,gap,memo,pivotDate,loomDate}
+let pivotHistory = [];
+let selectedGap = null;
+let activePanelHandle = null;
+let currentFilter = "all";
+let saveTimer = null;
+
+function normRow(arr){const r=Array.isArray(arr)?[...arr]:new Array(27).fill(0);while(r.length<27)r.push(0);return r.slice(0,27);}
+function getRow(h){return normRow(state[h]);}
+function fmtF(n){if(!n||n===0)return"";if(n==="<1")return"<1K";return n>=1000?(n/1000).toFixed(1)+"M":n+"K";}
+
+// ─── STORAGE (localStorage for hosted version) ───────────────────────────────
+const STORE_KEY = "bwos_v2";
+function persist(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({state,notes,pivotHistory}));}catch(e){}
+  setSaveStatus("saved");
+}
+function loadPersisted(){
+  try{
+    const d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+    if(d){
+      state=d.state||{};notes=d.notes||{};pivotHistory=d.pivotHistory||[];
+    } else {
+      // seed initial state
+      Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(v);});
+    }
+  }catch(e){
+    Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(v);});
+  }
+}
+function scheduleSave(){
+  setSaveStatus("saving");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(persist,800);
+}
+function setSaveStatus(s){
+  const el=document.getElementById("save-status");
+  if(s==="saving"){el.style.color="#F59E0B";el.textContent="⟳ Saving...";}
+  else if(s==="saved"){el.style.color="#10B981";el.textContent="● Saved";}
+  else{el.style.color="#EF4444";el.textContent="⚠ Error";}
+}
+
+// ─── TOGGLE ───────────────────────────────────────────────────────────────────
+function toggle(h,ci){
+  const r=normRow(state[h]);r[ci]=r[ci]?0:1;state[h]=r;
+  scheduleSave();
+  renderAll();
+}
+
+// ─── API CALL (goes through /api/claude on Vercel) ────────────────────────────
+async function callAPI(system,user,maxTokens=800){
+  const r=await fetch("/api/claude",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({system,user,max_tokens:maxTokens})
+  });
+  if(!r.ok){const e=await r.text();throw new Error(e);}
+  const d=await r.json();
+  if(d.error)throw new Error(d.error);
+  return d.text;
+}
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+function getStats(){
+  let hs=0,hr=0,ps=0,ls=0,cb=0,cl=0,ni=0;
+  LEADS.forEach(([h])=>{
+    const r=getRow(h);
+    if(r[0])hs++;if(r[1])hr++;if(r[2])ps++;if(r[13])ls++;if(r[24])cb++;if(r[25])cl++;if(r[26])ni++;
+  });
+  return{hs,hr,ps,ls,cb,cl,ni,total:LEADS.length};
+}
+
+function getStage(h){
+  const r=getRow(h);
+  if(r[25])return{label:"Closed",color:"#059669"};
+  if(r[24])return{label:"Call",color:"#8B5CF6"};
+  if(r[13])return{label:"Loom",color:"#F59E0B"};
+  if(r[2])return{label:"Pivot",color:"#3B82F6"};
+  if(r[1])return{label:"Reply",color:"#10B981"};
+  if(r[0])return{label:"Hook",color:"#6B7280"};
+  if(r[26])return{label:"No Interest",color:"#DC2626"};
+  return{label:"Unsent",color:"#D4D0C8"};
+}
+
+function getFollowups(){
+  const pfu=[],lfu=[];
+  LEADS.forEach(([h,followers,niche])=>{
+    const r=getRow(h);
+    if(r[2]&&!r[13]&&!r[26]){const done=r.slice(3,13).filter(Boolean).length;if(done<3)pfu.push({h,followers,done});}
+    if(r[13]&&!r[24]&&!r[26]){const done=r.slice(14,24).filter(Boolean).length;if(done<3)lfu.push({h,followers,done});}
+  });
+  return{pfu,lfu};
+}
+
+// ─── RENDER ALL ───────────────────────────────────────────────────────────────
+function renderAll(){
+  renderDashboard();
+  renderTracker();
+  renderFollowups();
+  renderPivotHistory();
+  if(activePanelHandle)renderPanel(activePanelHandle);
+}
+
+// ─── DASHBOARD ────────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const s=getStats();
+  // Diagnostic
+  const diag=!s.hs?"⏳ No hooks sent yet.":!s.hr?"📨 Hooks sent — no replies yet.":s.hr/s.hs<0.05?"🔴 Reply rate very low — review your hook.":s.hr/s.hs<0.10?"⚠️ Reply rate below 10% benchmark.":!s.ps?"💬 Replies coming in — send pivots now.":"✅ Pipeline moving. Keep pushing.";
+  document.getElementById("diag-text").textContent=diag;
+
+  // Stat cards
+  const stats=[{l:"Hooks",v:s.hs,sub:`of ${s.total}`,c:"#3B82F6"},{l:"Replied",v:s.hr,sub:`${s.hs?Math.round(s.hr/s.hs*100):0}% rate`,c:"#10B981"},{l:"Pivots",v:s.ps,sub:`${s.hr?Math.round(s.ps/s.hr*100):0}%`,c:"#8B5CF6"},{l:"Looms",v:s.ls,sub:`${s.ps?Math.round(s.ls/s.ps*100):0}%`,c:"#F59E0B"},{l:"Calls",v:s.cb,sub:`${s.ls?Math.round(s.cb/s.ls*100):0}%`,c:"#EF4444"},{l:"Closed",v:s.cl,sub:`${s.cb?Math.round(s.cl/s.cb*100):0}%`,c:"#059669"}];
+  document.getElementById("stat-cards").innerHTML=stats.map(k=>`<div class="stat-card" style="border-top-color:${k.c}"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#9E9B96;margin-bottom:6px">${k.l}</div><div style="font-size:26px;font-weight:800;color:#0F172A;line-height:1">${k.v}</div><div style="font-size:10px;color:#9E9B96;margin-top:4px">${k.sub}</div></div>`).join("");
+
+  // Funnel bars
+  const funnel=[{l:"✉️ Hook",v:s.hs,c:"#3B82F6"},{l:"💬 Reply",v:s.hr,c:"#10B981"},{l:"🔄 Pivot",v:s.ps,c:"#8B5CF6"},{l:"📺 Loom",v:s.ls,c:"#F59E0B"},{l:"📅 Call",v:s.cb,c:"#EF4444"},{l:"🏆 Close",v:s.cl,c:"#059669"}];
+  document.getElementById("funnel-bars").innerHTML=funnel.map(row=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:11px;font-weight:600;color:#1D3557">${row.l}</span><span style="font-size:13px;font-weight:800;color:#0F172A">${row.v}</span></div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:${s.total>0?row.v/s.total*100:0}%;background:${row.c}"></div></div></div>`).join("");
+
+  // Benchmarks
+  const benches=[{s:"Hook → Reply",r:s.hs?s.hr/s.hs:0,t:0.15,n:"Target 15%"},{s:"Pivot → Loom",r:s.ps?s.ls/s.ps:0,t:0.60,n:"Target 60%"},{s:"Loom → Call",r:s.ls?s.cb/s.ls:0,t:0.50,n:"Target 50%"},{s:"Call → Close",r:s.cb?s.cl/s.cb:0,t:0.50,n:"Target 50%"}];
+  document.getElementById("bench-rows").innerHTML=benches.map(b=>{
+    const clr=!b.r?"#475569":b.r>=b.t?"#10B981":b.r>=b.t*0.6?"#F59E0B":"#EF4444";
+    return`<div class="bench-row"><div class="bench-header"><span class="bench-label">${b.s}</span><span style="font-size:12px;font-weight:700;color:${clr}">${b.r?(b.r*100).toFixed(1)+"%":"—"}</span></div><div class="bench-bar-bg"><div class="bench-bar" style="width:${b.r?Math.min(b.r/b.t*100,100):0}%;background:${clr}"></div></div><div class="bench-target">${b.n}</div></div>`;
+  }).join("");
+
+  // Action list
+  const fu=getFollowups();
+  const actions=[{l:"Replies waiting for pivot",v:s.hr-s.ps,icon:"🔄",warn:2},{l:"Pivots waiting for loom",v:s.ps-s.ls,icon:"📺",warn:2},{l:"Looms waiting for call",v:s.ls-s.cb,icon:"📅",warn:1},{l:"Pivot follow-ups needed",v:fu.pfu.length,icon:"⏰",warn:3},{l:"Loom follow-ups needed",v:fu.lfu.length,icon:"🔔",warn:2},{l:"No interest logged",v:s.ni,icon:"🚫",warn:999}];
+  document.getElementById("action-list").innerHTML=actions.map((a,i)=>`<div class="action-row"${i===5?` style="border-bottom:none"`:""}><span class="action-label">${a.icon} ${a.l}</span><span class="action-val ${a.v>0&&a.v>=a.warn?"warn":"ok"}">${a.v}</span></div>`).join("");
+
+  // Niche breakdown
+  const niches=["trading","fba","fitness","real estate","general"];
+  document.getElementById("niche-list").innerHTML=niches.map(niche=>{
+    const leads=LEADS.filter(([h,f,n])=>n===niche);
+    const sent=leads.filter(([h])=>getRow(h)[0]).length;
+    const pct=leads.length?sent/leads.length*100:0;
+    return`<div class="niche-row"><span class="niche-label">${niche}</span><div class="niche-right"><span class="niche-count">${sent}/${leads.length}</span><div class="niche-bar-bg"><div class="niche-bar" style="width:${pct}%"></div></div></div></div>`;
+  }).join("");
+}
+
+// ─── TRACKER ──────────────────────────────────────────────────────────────────
+function renderTracker(){
+  const search=(document.getElementById("search-input")||{value:""}).value.toLowerCase();
+  const filtered=LEADS.filter(([h])=>!search||h.includes(search)).filter(([h])=>{
+    const r=getRow(h);
+    if(currentFilter==="unsent")return !r[0];
+    if(currentFilter==="replied")return r[0]&&r[1];
+    if(currentFilter==="norep")return r[0]&&!r[1];
+    if(currentFilter==="pivot")return r[2]&&!r[13];
+    if(currentFilter==="loom")return r[13]&&!r[24];
+    if(currentFilter==="call")return r[24]&&!r[25];
+    if(currentFilter==="closed")return r[25];
+    if(currentFilter==="ni")return r[26];
+    return true;
+  });
+
+  // Filter buttons
+  const filters=[["all","All"],["unsent","Unsent"],["replied","Replied"],["norep","No Reply"],["pivot","Pivot"],["loom","Loom"],["call","Call"],["closed","Closed"],["ni","No Interest"]];
+  document.getElementById("filter-btns").innerHTML=filters.map(([v,l])=>`<button class="btn ${currentFilter===v?"btn-primary":"btn-ghost"}" style="padding:6px 11px;font-size:11px" onclick="setFilter('${v}')">${l}</button>`).join("");
+
+  const tbody=document.getElementById("tracker-body");
+  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="12" style="text-align:center;padding:40px;color:#9E9B96">No leads match filter.</td></tr>`;return;}
+  tbody.innerHTML=filtered.map(([h,followers,niche],idx)=>{
+    const stage=getStage(h);
+    const note=notes[h]||{};
+    const globalIdx=LEADS.findIndex(([lh])=>lh===h);
+    const cbCell=(ci,isX=false)=>`<td style="text-align:center;padding:7px 4px"><div class="cb ${getRow(h)[ci]?"checked":""} ${isX?"cb-x":""}" onclick="toggle('${h}',${ci})"></div></td>`;
+    return`<tr>
+      <td>@${h}</td>
+      <td style="color:#6B7280">${fmtF(followers)}</td>
+      ${cbCell(0)}${cbCell(1)}${cbCell(2)}${cbCell(13)}${cbCell(24)}${cbCell(25)}${cbCell(26,true)}
+      <td><span class="stage" style="background:${stage.color}22;color:${stage.color}">${stage.label}</span></td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#6B7280">${note.reply||note.gap||note.memo||""}</td>
+      <td style="text-align:center"><button onclick="openPanel(${globalIdx})" style="background:#F1F5F9;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:10px;color:#3B82F6;font-weight:600">Open</button></td>
+    </tr>`;
+  }).join("");
+}
+
+function setFilter(f){currentFilter=f;renderTracker();}
+
+// ─── FOLLOW-UPS ───────────────────────────────────────────────────────────────
+function renderFollowups(){
+  const {pfu,lfu}=getFollowups();
+  document.getElementById("pfu-count").textContent=pfu.length+" leads";
+  document.getElementById("lfu-count").textContent=lfu.length+" leads";
+
+  const renderFuList=(list,cols,el)=>{
+    if(!list.length){el.innerHTML=`<div style="text-align:center;padding:20px;color:#9E9B96;font-size:12px">No follow-ups needed. 🎉</div>`;return;}
+    el.innerHTML=list.map(({h,followers,done})=>`<div class="fu-lead-row">
+      <div style="flex:1"><div style="font-weight:600;font-size:12px">@${h}</div><div style="font-size:10px;color:#9E9B96">${fmtF(followers)} · ${done}/3 FUs done</div></div>
+      <div style="display:flex;gap:4px">${cols.slice(0,3).map((ci,j)=>`<div class="cb ${getRow(h)[ci]?"checked":""}" onclick="toggle('${h}',${ci})" title="FU ${j+1}"></div>`).join("")}</div>
+      <span class="badge ${done===0?"badge-red":done===1?"badge-yellow":"badge-green"}" style="font-size:9px">${done===0?"Overdue":done===1?"1 FU done":"2 FUs done"}</span>
+    </div>`).join("");
+  };
+
+  renderFuList(pfu,[3,4,5,6,7,8,9,10,11,12],document.getElementById("pfu-list"));
+  renderFuList(lfu,[14,15,16,17,18,19,20,21,22,23],document.getElementById("lfu-list"));
+}
+
+// ─── PANEL ────────────────────────────────────────────────────────────────────
+function openPanel(idx){
+  const [h,followers,niche]=LEADS[idx];
+  activePanelHandle=h;
+  renderPanel(h);
+  document.getElementById("lead-panel").classList.add("open");
+  document.getElementById("panel-overlay").classList.add("open");
+}
+function closePanel(){
+  document.getElementById("lead-panel").classList.remove("open");
+  document.getElementById("panel-overlay").classList.remove("open");
+  activePanelHandle=null;
+}
+function renderPanel(h){
+  const idx=LEADS.findIndex(([lh])=>lh===h);
+  const [,followers,niche]=LEADS[idx];
+  const stage=getStage(h);
+  document.getElementById("panel-handle").textContent="@"+h;
+  document.getElementById("panel-meta").textContent=`${niche} · ${fmtF(followers)}`;
+  document.getElementById("panel-stage").textContent=stage.label;
+  document.getElementById("panel-stage").style.cssText=`background:${stage.color}22;color:${stage.color}`;
+  document.getElementById("panel-ig-link").href=`https://instagram.com/${h}`;
+
+  // Stage dots
+  const stageItems=[{l:"Hook",ci:0,c:"#6B7280"},{l:"Reply",ci:1,c:"#3B82F6"},{l:"Pivot",ci:2,c:"#8B5CF6"},{l:"Loom",ci:13,c:"#F59E0B"},{l:"Call",ci:24,c:"#EF4444"},{l:"Close",ci:25,c:"#059669"},{l:"No Int.",ci:26,c:"#DC2626"}];
+  document.getElementById("panel-stages").innerHTML=stageItems.map(({l,ci,c})=>{
+    const done=!!getRow(h)[ci];
+    return`<div style="text-align:center;cursor:pointer" onclick="toggle('${h}',${ci})">
+      <div style="width:36px;height:36px;border-radius:8px;background:${done?c+"22":"#F1F5F9"};border:1.5px solid ${done?c:"#D4D0C8"};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:${done?c:"#9E9B96"};margin-bottom:4px">${done?(ci===26?"✕":"✓"):"○"}</div>
+      <div style="font-size:9px;color:${done?c:"#9E9B96"};font-weight:600">${l}</div>
+    </div>`;
+  }).join("");
+
+  // PFU
+  document.getElementById("panel-pfu").innerHTML=[3,4,5,6,7,8,9,10,11,12].map((ci,i)=>`<div class="fu-item"><div class="cb ${getRow(h)[ci]?"checked":""}" onclick="toggle('${h}',${ci})"></div><div class="fu-label">${FU_LABELS[i]}</div></div>`).join("");
+  // LFU
+  document.getElementById("panel-lfu").innerHTML=[14,15,16,17,18,19,20,21,22,23].map((ci,i)=>`<div class="fu-item"><div class="cb ${getRow(h)[ci]?"checked":""}" onclick="toggle('${h}',${ci})"></div><div class="fu-label">${FU_LABELS[i]}</div></div>`).join("");
+
+  // Notes
+  const n=notes[h]||{};
+  document.getElementById("panel-notes-fields").innerHTML=[{l:"Their Reply",f:"reply",ph:"What they said back..."},{l:"Gap Identified",f:"gap",ph:"What gap did you spot?"},{l:"Pivot Date",f:"pivotDate",ph:"e.g. Apr 1"},{l:"Loom Date",f:"loomDate",ph:"e.g. Apr 3"},{l:"Memo",f:"memo",ph:"Anything else..."}].map(({l,f,ph})=>`<div style="margin-bottom:12px"><span class="lbl">${l}</span><textarea rows="${f==="memo"?3:2}" placeholder="${ph}" onchange="setNote('${h}','${f}',this.value)" style="min-height:${f==="memo"?60:44}px">${n[f]||""}</textarea></div>`).join("");
+}
+function setNote(h,f,v){
+  if(!notes[h])notes[h]={};
+  notes[h][f]=v;
+  scheduleSave();
+}
+function openInPivot(){
+  if(activePanelHandle){
+    document.getElementById("pivot-handle").value=activePanelHandle;
+    switchTab("pivot",document.querySelectorAll(".nav-btn")[3]);
+    closePanel();
+  }
+}
+
+// ─── PIVOT BUILDER ────────────────────────────────────────────────────────────
+function initGapGrid(){
+  document.getElementById("gap-grid").innerHTML=Object.entries(GAPS).map(([k,{l,d}])=>`<div class="gap-card" id="gap-${k}" onclick="selectGap('${k}')"><div class="gap-title">${l}</div><div class="gap-desc">${d}</div></div>`).join("");
+}
+function selectGap(k){
+  if(selectedGap)document.getElementById("gap-"+selectedGap)?.classList.remove("selected");
+  selectedGap=selectedGap===k?null:k;
+  if(selectedGap)document.getElementById("gap-"+selectedGap)?.classList.add("selected");
+}
+
+async function genPivot(){
+  const gap=document.getElementById("pivot-custom").value.trim()||(selectedGap?GAPS[selectedGap]?.l:"");
+  if(!gap){showErr("pivot-err","Pick a gap or describe a custom one.");return;}
+  const btn=document.getElementById("pivot-btn");
+  btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Generating...`;
+  hideEl("pivot-err");hideEl("pivot-out");
+  try{
+    const handle=document.getElementById("pivot-handle").value;
+    const reply=document.getElementById("pivot-reply").value;
+    const obs=document.getElementById("pivot-obs").value;
+    const user=`Creator: @${handle||"this creator"}\nGap: ${gap}\nObservations: ${obs||"none"}\n${reply?`Their reply: "${reply}"`:""}`;
+    const text=await callAPI(PIVOT_SYS,user,400);
+    document.getElementById("pivot-text").textContent=text;
+    document.getElementById("pivot-out").style.display="block";
+    // banned word check
+    const found=BANNED_WORDS.filter(w=>text.toLowerCase().includes(w));
+    document.getElementById("banned-check").textContent=found.length?`⚠ Banned words found: ${found.map(w=>`"${w}"`).join(", ")}`:"✓ Clean — no banned words detected";
+    // save to history
+    pivotHistory.unshift({ts:Date.now(),handle,gap,reply,pivot:text});
+    if(pivotHistory.length>50)pivotHistory=pivotHistory.slice(0,50);
+    scheduleSave();
+    renderPivotHistory();
+  }catch(e){showErr("pivot-err","Error: "+e.message);}
+  btn.disabled=false;btn.textContent="Generate Pivot";
+}
+
+async function idGap(){
+  const bio=document.getElementById("gap-bio").value;
+  const sell=document.getElementById("gap-sell").value;
+  if(!bio.trim()&&!sell.trim()){showErr("gap-err","Fill in at least bio and offers.");return;}
+  const btn=document.getElementById("gap-btn");
+  btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Analyzing...`;
+  hideEl("gap-err");hideEl("gap-out");
+  try{
+    const link=document.getElementById("gap-link").value;
+    const n=document.getElementById("gap-notes").value;
+    const user=`Bio/links: ${bio}\nOffers: ${sell}\nLink behavior: ${link}\nObservations: ${n}`;
+    const text=await callAPI(GAP_SYS,user,600);
+    const clean=text.replace(/```json|```/g,"").trim();
+    const d=JSON.parse(clean);
+    document.getElementById("gap-title").textContent=d.gap_title;
+    document.getElementById("gap-badges").innerHTML=`<span class="badge badge-${d.severity==="high"?"red":d.severity==="medium"?"yellow":"green"}">${d.severity} severity</span><span class="badge badge-blue">${(d.gap_type||"").replace(/_/g," ")}</span>`;
+    document.getElementById("gap-explanation").textContent=d.explanation;
+    document.getElementById("gap-hook").textContent=d.pivot_hook;
+    document.getElementById("gap-out").style.display="block";
+  }catch(e){showErr("gap-err","Error: "+e.message);}
+  btn.disabled=false;btn.textContent="Identify the Gap";
+}
+
+async function genLoom(){
+  const handle=document.getElementById("loom-handle").value;
+  const gap=document.getElementById("loom-gap").value;
+  if(!handle.trim()||!gap.trim()){showErr("loom-err","Need handle and gap description.");return;}
+  const btn=document.getElementById("loom-btn");
+  btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Building outline...`;
+  hideEl("loom-err");hideEl("loom-out");
+  try{
+    const followers=document.getElementById("loom-followers").value;
+    const user=`Creator: @${handle}\nFollowers: ${followers||"unknown"}\nGap identified: ${gap}`;
+    const text=await callAPI(LOOM_SYS,user,800);
+    const clean=text.replace(/```json|```/g,"").trim();
+    const d=JSON.parse(clean);
+    const sections=[{l:"1. HOOK (first 3 seconds)",v:d.hook},{l:"2. CALL OUT THE GAP",v:d.gap_callout},{l:"3. SELL THE UPSIDE",v:d.upside},{l:"4. CASE STUDY",v:d.case_study},{l:"5. OFFER TO LAUNCH",v:d.offer_concept},{l:"6. WHAT YOU NEED FROM THEM",v:d.what_you_need},{l:"7. CTA TO CALL",v:d.cta}];
+    document.getElementById("loom-sections").innerHTML=sections.map(({l,v})=>`<div class="loom-section"><div class="loom-section-label">${l}</div><div class="loom-section-text">${v||""}</div></div>`).join("");
+    document.getElementById("loom-out").style.display="block";
+  }catch(e){showErr("loom-err","Error: "+e.message);}
+  btn.disabled=false;btn.textContent="Generate Loom Outline";
+}
+
+function renderPivotHistory(){
+  const el=document.getElementById("pivot-history-list");
+  document.getElementById("hist-count").textContent=pivotHistory.length;
+  if(!pivotHistory.length){el.innerHTML=`<div style="text-align:center;padding:20px;color:#9E9B96;font-size:12px">No pivots generated yet.</div>`;return;}
+  el.innerHTML=pivotHistory.slice(0,10).map((e,i)=>`<div class="hist-item">
+    <div class="hist-meta"><span class="hist-handle">@${e.handle||"unknown"}</span><span class="hist-date">${new Date(e.ts).toLocaleDateString()}</span></div>
+    <div class="hist-gap">Gap: ${e.gap}</div>
+    <div class="hist-text">${e.pivot}<button class="copy-btn" onclick="cp(\`${e.pivot.replace(/`/g,"\\`")}\`)">Copy</button></div>
+  </div>`).join("");
+}
+
+// ─── PREDICTIONS ──────────────────────────────────────────────────────────────
+function updatePreds(){
+  const dms=+document.getElementById("pred-dms").value;
+  const days=+document.getElementById("pred-days").value;
+  const deal=+document.getElementById("pred-deal").value;
+  const share=+document.getElementById("pred-share").value;
+  document.getElementById("pred-dms-val").textContent=dms;
+  document.getElementById("pred-days-val").textContent=days;
+  document.getElementById("pred-deal-val").textContent="$"+deal.toLocaleString();
+  document.getElementById("pred-share-val").textContent=share+"%";
+  const total=dms*days;
+  const replies=Math.round(total*0.16);
+  const looms=Math.round(replies*0.5);
+  const calls=Math.round(looms*0.5);
+  const closes=Math.round(calls*0.5);
+  const monthly=closes*deal*(share/100);
+  document.getElementById("pred-total-dms").textContent=total.toLocaleString();
+  document.getElementById("pred-replies").textContent=replies.toLocaleString();
+  document.getElementById("pred-looms").textContent=looms.toLocaleString();
+  document.getElementById("pred-closes").textContent=closes.toLocaleString();
+  document.getElementById("pred-weekly").textContent="$"+Math.round(monthly/4.3).toLocaleString();
+  document.getElementById("pred-monthly").textContent="$"+Math.round(monthly).toLocaleString();
+  document.getElementById("pred-yearly").textContent="$"+Math.round(monthly*12).toLocaleString();
+  const bars=[{l:"DMs sent",v:total,c:"#6B7280"},{l:"Replies",v:replies,c:"#3B82F6"},{l:"Looms sent",v:looms,c:"#F59E0B"},{l:"Calls",v:calls,c:"#8B5CF6"},{l:"Clients closed",v:closes,c:"#059669"}];
+  document.getElementById("pred-bars").innerHTML=bars.map(b=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#6B7280">${b.l}</span><span style="font-size:12px;font-weight:700;color:#1A1814">${b.v.toLocaleString()}</span></div><div class="funnel-bar-wrap" style="height:8px"><div class="funnel-bar" style="width:${total>0?b.v/total*100:0}%;background:${b.c}"></div></div></div>`).join("");
+  document.getElementById("pred-schedule-title").textContent=`Weekly Schedule at ${dms} DMs/day`;
+  const days7=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  document.getElementById("pred-days-grid").innerHTML=days7.map((d,i)=>`<div class="${i<5?"day-box":"day-box off"}"><div class="day-name">${d}</div><div class="day-count">${i<5?dms:0}</div><div style="font-size:9px;color:${i<5?"#0369A1":"#9E9B96"}">${i<5?"DMs":""}</div></div>`).join("");
+}
+
+// ─── EXPORT / IMPORT ──────────────────────────────────────────────────────────
+function exportData(){
+  const full={};LEADS.forEach(([h])=>{full[h]=getRow(h);});
+  const blob=new Blob([JSON.stringify({leads:LEADS,state:full,notes,pivotHistory,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=`BruceWayneOS_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(d.state)state=d.state;
+      if(d.notes)notes=d.notes;
+      if(d.pivotHistory)pivotHistory=d.pivotHistory;
+      persist();renderAll();alert("Data imported successfully!");
+    }catch{alert("Invalid JSON file.");}
+  };
+  reader.readAsText(f);e.target.value="";
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(name,btn){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("tab-"+name).classList.add("active");
+  btn.classList.add("active");
+}
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+function cp(text){navigator.clipboard?.writeText(text).catch(()=>{});}
+function showErr(id,msg){const el=document.getElementById(id);el.textContent=msg;el.classList.add("show");}
+function hideEl(id){const el=document.getElementById(id);el.classList.remove("show");el.style.display="";}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadPersisted();
+document.getElementById("lead-count").textContent=LEADS.length+" leads";
+initGapGrid();
+renderAll();
+updatePreds();
+</script>
+</body>
+</html>
