@@ -643,8 +643,8 @@ function renderTracker(){
   const search=(document.getElementById("search-input")||{value:""}).value.toLowerCase();
   const filtered=LEADS.filter(([h])=>!search||h.includes(search)).filter(([h])=>{
     const r=getRow(h);
-    if(currentFilter==="unsent")return !r[0];if(currentFilter==="replied")return r[0]&&r[1];if(currentFilter==="norep")return r[0]&&!r[1];
-    if(currentFilter==="pivot")return r[2]&&!r[14];if(currentFilter==="reqloom")return r[13]&&!r[14];if(currentFilter==="loom")return r[14]&&!r[25];if(currentFilter==="call")return r[25]&&!r[26];
+    if(currentFilter==="unsent")return !r[0];if(currentFilter==="replied")return r[1];if(currentFilter==="norep")return r[0]&&!r[1];
+    if(currentFilter==="pivot")return r[2];if(currentFilter==="reqloom")return r[13];if(currentFilter==="loom")return r[14];if(currentFilter==="call")return r[25];
     if(currentFilter==="closed")return r[26];if(currentFilter==="ni")return r[27];if(currentFilter==="uq")return r[28];return true;
   });
   const filters=[["all","All"],["unsent","Unsent"],["replied","Replied"],["norep","No Reply"],["pivot","Pivot"],["reqloom","Req Loom"],["loom","Loom"],["call","Call"],["closed","Closed"],["ni","No Int."],["uq","Unqual."]];
