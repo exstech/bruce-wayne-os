@@ -51,7 +51,7 @@ body{font-family:'Plus+Jakarta+Sans',sans-serif;background:var(--off);color:var(
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
 .card-dark{background:var(--ink);border-radius:var(--r);padding:20px 22px}
-.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.g6{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:18px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .g2a{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
@@ -136,6 +136,8 @@ input[type=range]:focus{box-shadow:none}
 .ck.xk.on::after{content:'\00D7';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:var(--red);border:none;width:auto;height:auto}
 .ck.ok.on{background:var(--orange-pale);border-color:var(--orange)}
 .ck.ok.on::after{content:'\00D7';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:var(--orange);border:none;width:auto;height:auto}
+.ck.pk.on{background:#ffe0f5;border-color:#e6007a}
+.ck.pk.on::after{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:#e6007a;border:none;width:auto;height:auto}
 #panel-overlay{display:none;position:fixed;inset:0;background:rgba(10,10,15,.2);backdrop-filter:blur(2px);z-index:499}
 #panel-overlay.on{display:block}
 #lead-panel{position:fixed;top:0;right:-440px;bottom:0;width:420px;background:var(--white);border-left:1px solid var(--line);z-index:500;overflow-y:auto;box-shadow:-4px 0 40px rgba(10,10,15,.12);transition:right .28s cubic-bezier(.4,0,.2,1)}
@@ -207,7 +209,7 @@ input[type=range]:focus{box-shadow:none}
 .gap-hook-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;font-family:'JetBrains Mono',monospace}
 .gap-hook-text{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);line-height:1.6}
 @media(max-width:768px){
-  .g6{grid-template-columns:repeat(3,1fr)}
+  .g6{grid-template-columns:repeat(4,1fr)}
   .g2,.g2a,.g2b{grid-template-columns:1fr}
   .gap-grid{grid-template-columns:1fr}
   #lead-panel{width:100%}
@@ -261,7 +263,7 @@ input[type=range]:focus{box-shadow:none}
       <thead><tr>
         <th style="min-width:130px">Handle</th><th>Followers</th>
         <th style="text-align:center">Hook</th><th style="text-align:center">Reply</th>
-        <th style="text-align:center">Pivot</th><th style="text-align:center">Loom</th>
+        <th style="text-align:center">Pivot</th><th style="text-align:center;color:#e6007a">Req Loom</th><th style="text-align:center">Loom</th>
         <th style="text-align:center">Call</th><th style="text-align:center">Close</th>
         <th style="text-align:center;color:var(--red)">No Int.</th>
         <th style="text-align:center;color:var(--orange)">Unqual.</th>
@@ -371,30 +373,35 @@ input[type=range]:focus{box-shadow:none}
 <div class="tab-pane" id="tab-predictions">
 
   <!-- LIVE RATES BANNER -->
-  <div style="background:var(--ink);border-radius:var(--r);padding:14px 20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:0">
-    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Hook→Reply</div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r1">—</div>
+  <div style="background:var(--ink);border-radius:var(--r);padding:14px 20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:0">
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Hook→Reply</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r1">—</div>
       <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r1-raw">live</div>
     </div>
-    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Reply→Pivot</div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r2">—</div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Reply→Pivot</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r2">—</div>
       <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r2-raw">live</div>
     </div>
-    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Pivot→Loom</div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r3">—</div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Pivot→ReqLoom</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r3">—</div>
       <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r3-raw">live</div>
     </div>
-    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 12px">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Loom→Call</div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r4">—</div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">ReqLoom→Loom</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r3b">—</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r3b-raw">live</div>
+    </div>
+    <div style="text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Loom→Call</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r4">—</div>
       <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r4-raw">live</div>
     </div>
-    <div style="text-align:center;padding:0 12px">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Call→Close</div>
-      <div style="font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r5">—</div>
+    <div style="text-align:center;padding:0 8px">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;font-family:'JetBrains Mono',monospace">Call→Close</div>
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff" id="live-r5">—</div>
       <div style="font-size:9px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace" id="live-r5-raw">live</div>
     </div>
   </div>
@@ -534,16 +541,32 @@ const BANNED_WORDS=["leaving money on the table","on your end","clear path","qui
 const FU_LABELS=["48h","48h2","1W","2W","3W","3W2","3W3","3W4","3W5","3W6"];
 const STORE_KEY="bwos_v2";
 let state={},notes={},pivotHistory=[],selectedGap=null,activePanelH=null,currentFilter="all",saveTimer=null,charts={};
-function normRow(arr){const r=Array.isArray(arr)?[...arr]:new Array(28).fill(0);while(r.length<28)r.push(0);return r.slice(0,28);}
+function migrateRow(arr){
+  // Old format (28 slots): [0-2]=hook/reply/pivot, [3-12]=pivotFUs, [13]=loom, [14-23]=loomFUs, [24]=call, [25]=close, [26]=ni, [27]=uq
+  // New format (29 slots): [0-2]=same, [3-12]=same, [13]=reqLoom, [14]=loom, [15-24]=loomFUs, [25]=call, [26]=close, [27]=ni, [28]=uq
+  if(!Array.isArray(arr)||arr.length>=29)return arr; // already migrated or empty
+  const o=arr;
+  const n=new Array(29).fill(0);
+  for(let i=0;i<=12;i++)n[i]=o[i]||0; // hook, reply, pivot, pivotFUs unchanged
+  n[13]=0;                               // reqLoom — not set in old data
+  n[14]=o[13]||0;                        // loom was at [13]
+  for(let i=0;i<10;i++)n[15+i]=o[14+i]||0; // loomFUs shift from [14-23] to [15-24]
+  n[25]=o[24]||0;                        // call was at [24]
+  n[26]=o[25]||0;                        // close was at [25]
+  n[27]=o[26]||0;                        // ni was at [26]
+  n[28]=o[27]||0;                        // uq was at [27]
+  return n;
+}
+function normRow(arr){const r=Array.isArray(arr)?[...arr]:new Array(29).fill(0);while(r.length<29)r.push(0);return r.slice(0,29);}
 function getRow(h){return normRow(state[h]);}
 function fmtF(n){if(!n||n===0)return"";if(n==="<1")return"<1K";return n>=1000?(n/1000).toFixed(1)+"M":n+"K";}
 function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify({state,notes,pivotHistory}));}catch(e){}setSave("saved");}
 function loadPersisted(){
   try{
     const d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
-    if(d){state=d.state||{};Object.keys(state).forEach(h=>{state[h]=normRow(state[h]);});notes=d.notes||{};pivotHistory=d.pivotHistory||[];}
-    else{Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(v);});}
-  }catch(e){Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(v);});}
+    if(d){state=d.state||{};Object.keys(state).forEach(h=>{state[h]=normRow(migrateRow(state[h]));});notes=d.notes||{};pivotHistory=d.pivotHistory||[];}
+    else{Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(migrateRow(v));});}
+  }catch(e){Object.entries(INITIAL_STATE).forEach(([h,v])=>{state[h]=normRow(migrateRow(v));});}
 }
 function scheduleSave(){setSave("saving");clearTimeout(saveTimer);saveTimer=setTimeout(persist,800);}
 function setSave(s){
@@ -558,28 +581,29 @@ async function callAPI(system,user,maxTokens=800){
   const d=await r.json();if(d.error)throw new Error(d.error);return d.text;
 }
 function getStats(){
-  let hs=0,hr=0,ps=0,ls=0,cb=0,cl=0,ni=0,uq=0;
-  LEADS.forEach(([h])=>{const r=getRow(h);if(r[0])hs++;if(r[1])hr++;if(r[2])ps++;if(r[13])ls++;if(r[24])cb++;if(r[25])cl++;if(r[26])ni++;if(r[27])uq++;});
-  return{hs,hr,ps,ls,cb,cl,ni,uq,total:LEADS.length};
+  let hs=0,hr=0,ps=0,rl=0,ls=0,cb=0,cl=0,ni=0,uq=0;
+  LEADS.forEach(([h])=>{const r=getRow(h);if(r[0])hs++;if(r[1])hr++;if(r[2])ps++;if(r[13])rl++;if(r[14])ls++;if(r[25])cb++;if(r[26])cl++;if(r[27])ni++;if(r[28])uq++;});
+  return{hs,hr,ps,rl,ls,cb,cl,ni,uq,total:LEADS.length};
 }
 function getStage(h){
   const r=getRow(h);
-  if(r[27])return{label:"Unqualified",color:"var(--orange)"};
-  if(r[25])return{label:"Closed",color:"var(--green)"};
-  if(r[24])return{label:"Call",color:"var(--purple)"};
-  if(r[13])return{label:"Loom",color:"var(--amber)"};
+  if(r[28])return{label:"Unqualified",color:"var(--orange)"};
+  if(r[26])return{label:"Closed",color:"var(--green)"};
+  if(r[25])return{label:"Call",color:"var(--purple)"};
+  if(r[14])return{label:"Loom",color:"var(--amber)"};
+  if(r[13])return{label:"Req Loom",color:"#e6007a"};
   if(r[2])return{label:"Pivot",color:"var(--blue)"};
   if(r[1])return{label:"Reply",color:"#00aacc"};
   if(r[0])return{label:"Hook",color:"var(--ink3)"};
-  if(r[26])return{label:"No Interest",color:"var(--red)"};
+  if(r[27])return{label:"No Interest",color:"var(--red)"};
   return{label:"Unsent",color:"var(--line)"};
 }
 function getFollowups(){
   const pfu=[],lfu=[];
   LEADS.forEach(([h,f])=>{
     const r=getRow(h);
-    if(r[2]&&!r[13]&&!r[26]&&!r[27]){const done=r.slice(3,13).filter(Boolean).length;if(done<3)pfu.push({h,f,done});}
-    if(r[13]&&!r[24]&&!r[26]&&!r[27]){const done=r.slice(14,24).filter(Boolean).length;if(done<3)lfu.push({h,f,done});}
+    if(r[2]&&!r[14]&&!r[27]&&!r[28]){const done=r.slice(3,13).filter(Boolean).length;if(done<3)pfu.push({h,f,done});}
+    if(r[14]&&!r[25]&&!r[27]&&!r[28]){const done=r.slice(15,25).filter(Boolean).length;if(done<3)lfu.push({h,f,done});}
   });
   return{pfu,lfu};
 }
@@ -592,21 +616,21 @@ function renderDashboard(){
     s.hr/s.hs<0.05?"Reply rate critically low ("+Math.round(s.hr/s.hs*100)+"%) — rethink hook.":
     s.hr/s.hs<0.10?"Reply rate below 10% ("+Math.round(s.hr/s.hs*100)+"%) — optimize.":
     !s.ps?s.hr+" replies in. Time to pivot.":
-    "Pipeline healthy — "+s.hs+" hooks · "+s.hr+" replies · "+s.ps+" pivots · "+s.ls+" looms";
-  const COLORS=["var(--blue)","var(--green)","var(--purple)","var(--amber)","var(--red)","#00cc88"];
+    "Pipeline healthy — "+s.hs+" hooks · "+s.hr+" replies · "+s.ps+" pivots · "+s.rl+" req looms · "+s.ls+" looms";
+  const COLORS=["var(--blue)","var(--green)","var(--purple)","#e6007a","var(--amber)","var(--red)","#00cc88"];
   document.getElementById("stat-cards").innerHTML=
-    [{l:"Hooks",v:s.hs,sub:"of "+s.total,c:COLORS[0]},{l:"Replied",v:s.hr,sub:s.hs?Math.round(s.hr/s.hs*100)+"% rate":"—",c:COLORS[1]},{l:"Pivots",v:s.ps,sub:s.hr?Math.round(s.ps/s.hr*100)+"%":"—",c:COLORS[2]},{l:"Looms",v:s.ls,sub:s.ps?Math.round(s.ls/s.ps*100)+"%":"—",c:COLORS[3]},{l:"Calls",v:s.cb,sub:s.ls?Math.round(s.cb/s.ls*100)+"%":"—",c:COLORS[4]},{l:"Closed",v:s.cl,sub:s.cb?Math.round(s.cl/s.cb*100)+"%":"—",c:COLORS[5]}]
+    [{l:"Hooks",v:s.hs,sub:"of "+s.total,c:COLORS[0]},{l:"Replied",v:s.hr,sub:s.hs?Math.round(s.hr/s.hs*100)+"% rate":"—",c:COLORS[1]},{l:"Pivots",v:s.ps,sub:s.hr?Math.round(s.ps/s.hr*100)+"%":"—",c:COLORS[2]},{l:"Req Looms",v:s.rl,sub:s.ps?Math.round(s.rl/s.ps*100)+"%":"—",c:COLORS[3]},{l:"Looms",v:s.ls,sub:s.rl?Math.round(s.ls/s.rl*100)+"%":"—",c:COLORS[4]},{l:"Calls",v:s.cb,sub:s.ls?Math.round(s.cb/s.ls*100)+"%":"—",c:COLORS[5]},{l:"Closed",v:s.cl,sub:s.cb?Math.round(s.cl/s.cb*100)+"%":"—",c:COLORS[6]}]
     .map(k=>`<div class="stat-card" style="--accent:${k.c}"><div class="stat-label">${k.l}</div><div class="stat-value">${k.v}</div><div class="stat-sub">${k.sub}</div></div>`).join("");
   document.getElementById("funnel-bars").innerHTML=
-    [{l:"Hook",v:s.hs,c:"var(--blue)"},{l:"Reply",v:s.hr,c:"var(--green)"},{l:"Pivot",v:s.ps,c:"var(--purple)"},{l:"Loom",v:s.ls,c:"var(--amber)"},{l:"Call",v:s.cb,c:"var(--red)"},{l:"Close",v:s.cl,c:"var(--green)"}]
+    [{l:"Hook",v:s.hs,c:"var(--blue)"},{l:"Reply",v:s.hr,c:"var(--green)"},{l:"Pivot",v:s.ps,c:"var(--purple)"},{l:"Req Loom",v:s.rl,c:"#e6007a"},{l:"Loom",v:s.ls,c:"var(--amber)"},{l:"Call",v:s.cb,c:"var(--red)"},{l:"Close",v:s.cl,c:"var(--green)"}]
     .map(row=>`<div class="funnel-item"><div class="funnel-header"><span class="funnel-name">${row.l}</span><span class="funnel-num">${row.v}</span></div><div class="funnel-track"><div class="funnel-fill" style="width:${s.total>0?row.v/s.total*100:0}%;background:${row.c}"></div></div></div>`).join("");
   document.getElementById("bench-rows").innerHTML=
-    [{s:"Hook to Reply",r:s.hs?s.hr/s.hs:0,t:.15,n:"Target 15%"},{s:"Pivot to Loom",r:s.ps?s.ls/s.ps:0,t:.6,n:"Target 60%"},{s:"Loom to Call",r:s.ls?s.cb/s.ls:0,t:.5,n:"Target 50%"},{s:"Call to Close",r:s.cb?s.cl/s.cb:0,t:.5,n:"Target 50%"}]
+    [{s:"Hook to Reply",r:s.hs?s.hr/s.hs:0,t:.15,n:"Target 15%"},{s:"Pivot to Req Loom",r:s.ps?s.rl/s.ps:0,t:.6,n:"Target 60%"},{s:"Req Loom to Loom",r:s.rl?s.ls/s.rl:0,t:.8,n:"Target 80%"},{s:"Loom to Call",r:s.ls?s.cb/s.ls:0,t:.5,n:"Target 50%"},{s:"Call to Close",r:s.cb?s.cl/s.cb:0,t:.5,n:"Target 50%"}]
     .map(b=>{const clr=!b.r?"rgba(255,255,255,.25)":b.r>=b.t?"#00cc88":b.r>=b.t*.6?"#ff9900":"#ff3355";return`<div class="bench-item"><div class="bench-header"><span class="bench-label">${b.s}</span><span class="bench-val" style="color:${clr}">${b.r?(b.r*100).toFixed(1)+"%":"—"}</span></div><div class="bench-track"><div class="bench-fill" style="width:${b.r?Math.min(b.r/b.t*100,100):0}%;background:${clr}"></div></div><div class="bench-target">${b.n}</div></div>`;}).join("");
   const fu=getFollowups();
   document.getElementById("action-list").innerHTML=
-    [{l:"Replies waiting for pivot",v:s.hr-s.ps,icon:"🔄",warn:2},{l:"Pivots waiting for loom",v:s.ps-s.ls,icon:"📺",warn:2},{l:"Looms waiting for call",v:s.ls-s.cb,icon:"📅",warn:1},{l:"Pivot follow-ups needed",v:fu.pfu.length,icon:"⏰",warn:3},{l:"Loom follow-ups needed",v:fu.lfu.length,icon:"🔔",warn:2},{l:"No interest logged",v:s.ni,icon:"🚫",warn:999},{l:"Unqualified logged",v:s.uq,icon:"⛔",warn:999}]
-    .map((a,i)=>`<div class="action-row"${i===6?" style='border-bottom:none'":""}><span class="action-label"><span class="action-icon">${a.icon}</span>${a.l}</span><span class="action-val ${a.v>0&&a.v>=a.warn?"warn":"ok"}">${a.v}</span></div>`).join("");
+    [{l:"Replies waiting for pivot",v:s.hr-s.ps,icon:"🔄",warn:2},{l:"Pivots waiting for req loom",v:s.ps-s.rl,icon:"🎬",warn:2},{l:"Req looms to record & send",v:s.rl-s.ls,icon:"📹",warn:1},{l:"Looms waiting for call",v:s.ls-s.cb,icon:"📅",warn:1},{l:"Pivot follow-ups needed",v:fu.pfu.length,icon:"⏰",warn:3},{l:"Loom follow-ups needed",v:fu.lfu.length,icon:"🔔",warn:2},{l:"No interest logged",v:s.ni,icon:"🚫",warn:999},{l:"Unqualified logged",v:s.uq,icon:"⛔",warn:999}]
+    .map((a,i)=>`<div class="action-row"${i===7?" style='border-bottom:none'":""}><span class="action-label"><span class="action-icon">${a.icon}</span>${a.l}</span><span class="action-val ${a.v>0&&a.v>=a.warn?"warn":"ok"}">${a.v}</span></div>`).join("");
   document.getElementById("niche-list").innerHTML=
     ["trading","fba","fitness","real estate","general"].map(niche=>{
       const lx=LEADS.filter(([h,f,n])=>n===niche);
@@ -620,22 +644,23 @@ function renderTracker(){
   const filtered=LEADS.filter(([h])=>!search||h.includes(search)).filter(([h])=>{
     const r=getRow(h);
     if(currentFilter==="unsent")return !r[0];if(currentFilter==="replied")return r[0]&&r[1];if(currentFilter==="norep")return r[0]&&!r[1];
-    if(currentFilter==="pivot")return r[2]&&!r[13];if(currentFilter==="loom")return r[13]&&!r[24];if(currentFilter==="call")return r[24]&&!r[25];
-    if(currentFilter==="closed")return r[25];if(currentFilter==="ni")return r[26];if(currentFilter==="uq")return r[27];return true;
+    if(currentFilter==="pivot")return r[2]&&!r[14];if(currentFilter==="reqloom")return r[13]&&!r[14];if(currentFilter==="loom")return r[14]&&!r[25];if(currentFilter==="call")return r[25]&&!r[26];
+    if(currentFilter==="closed")return r[26];if(currentFilter==="ni")return r[27];if(currentFilter==="uq")return r[28];return true;
   });
-  const filters=[["all","All"],["unsent","Unsent"],["replied","Replied"],["norep","No Reply"],["pivot","Pivot"],["loom","Loom"],["call","Call"],["closed","Closed"],["ni","No Int."],["uq","Unqual."]];
+  const filters=[["all","All"],["unsent","Unsent"],["replied","Replied"],["norep","No Reply"],["pivot","Pivot"],["reqloom","Req Loom"],["loom","Loom"],["call","Call"],["closed","Closed"],["ni","No Int."],["uq","Unqual."]];
   document.getElementById("filter-btns").innerHTML=filters.map(([v,l])=>`<button class="btn ${currentFilter===v?"btn-ink":"btn-ghost"}" style="padding:5px 10px;font-size:10px" onclick="setFilter('${v}')">${l}</button>`).join("");
   const mkCk=(h,ci,type)=>{
     const chk=!!getRow(h)[ci];
-    const cls=type==="red"?"xk":type==="orange"?"ok":"";
+    const cls=type==="red"?"xk":type==="orange"?"ok":type==="pink"?"pk":"";
     return`<td style="text-align:center;padding:7px 4px"><div class="ck ${cls} ${chk?"on":""}" onclick="toggle('${h}',${ci})"></div></td>`;
   };
   document.getElementById("tracker-body").innerHTML=
-    !filtered.length?`<tr><td colspan="13" style="text-align:center;padding:40px;color:var(--ink3)">No leads match filter.</td></tr>`:
+    !filtered.length?`<tr><td colspan="14" style="text-align:center;padding:40px;color:var(--ink3)">No leads match filter.</td></tr>`:
     filtered.map(([h,f,n])=>{
       const st=getStage(h);const note=notes[h]||{};
       const gi=LEADS.findIndex(([lh])=>lh===h);
-      return`<tr><td>@${h}</td><td style="color:var(--ink3);font-family:'JetBrains Mono',monospace;font-size:11px">${fmtF(f)}</td>${mkCk(h,0)}${mkCk(h,1)}${mkCk(h,2)}${mkCk(h,13)}${mkCk(h,24)}${mkCk(h,25)}${mkCk(h,26,"red")}${mkCk(h,27,"orange")}<td><span class="stage-chip" style="background:${st.color}18;color:${st.color};font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px">${st.label}</span></td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--ink3)">${note.reply||note.gap||note.memo||""}</td><td style="text-align:center"><button onclick="openPanel(${gi})" style="background:var(--blue-pale);border:none;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:10px;color:var(--blue);font-weight:700;font-family:Syne,sans-serif">Open</button></td></tr>`;
+      const r=getRow(h);const struck=r[27]||r[28];
+      return`<tr style="${struck?"opacity:.45;text-decoration:line-through;":""}"><td>@${h}</td><td style="color:var(--ink3);font-family:'JetBrains Mono',monospace;font-size:11px">${fmtF(f)}</td>${mkCk(h,0)}${mkCk(h,1)}${mkCk(h,2)}${mkCk(h,13,"pink")}${mkCk(h,14)}${mkCk(h,25)}${mkCk(h,26)}${mkCk(h,27,"red")}${mkCk(h,28,"orange")}<td><span class="stage-chip" style="background:${st.color}18;color:${st.color};font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px">${st.label}</span></td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--ink3)">${note.reply||note.gap||note.memo||""}</td><td style="text-align:center"><button onclick="openPanel(${gi})" style="background:var(--blue-pale);border:none;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:10px;color:var(--blue);font-weight:700;font-family:Syne,sans-serif">Open</button></td></tr>`;
     }).join("");
 }
 function setFilter(f){currentFilter=f;renderTracker();}
@@ -648,7 +673,7 @@ function renderFollowups(){
     el.innerHTML=list.map(({h,f,done})=>`<div class="fu-lead-row"><div style="flex:1"><div style="font-weight:700;font-size:12px">@${h}</div><div style="font-size:10px;color:var(--ink3);font-family:'JetBrains Mono',monospace">${fmtF(f)} · ${done}/3 done</div></div><div style="display:flex;gap:4px">${cols.slice(0,3).map((ci,j)=>`<div class="ck ${getRow(h)[ci]?"on":""}" onclick="toggle('${h}',${ci})" title="FU ${j+1}"></div>`).join("")}</div><span class="badge ${done===0?"badge-red":done===1?"badge-yellow":"badge-green"}" style="font-size:9px">${done===0?"Due":done===1?"1/3":"2/3"}</span></div>`).join("");
   };
   mkList(pfu,[3,4,5,6,7,8,9,10,11,12],document.getElementById("pfu-list"));
-  mkList(lfu,[14,15,16,17,18,19,20,21,22,23],document.getElementById("lfu-list"));
+  mkList(lfu,[15,16,17,18,19,20,21,22,23,24],document.getElementById("lfu-list"));
 }
 function openPanel(idx){const [h]=LEADS[idx];activePanelH=h;renderPanel(h);document.getElementById("lead-panel").classList.add("on");document.getElementById("panel-overlay").classList.add("on");}
 function closePanel(){document.getElementById("lead-panel").classList.remove("on");document.getElementById("panel-overlay").classList.remove("on");activePanelH=null;}
@@ -658,13 +683,13 @@ function renderPanel(h){
   document.getElementById("panel-meta").textContent=n+" · "+(fmtF(f)||"—");
   document.getElementById("panel-stage-chip").innerHTML=`<span class="stage-chip" style="background:${st.color}18;color:${st.color};font-size:9px;font-weight:700;padding:2px 9px;border-radius:20px">${st.label}</span>`;
   document.getElementById("panel-ig").href=`https://instagram.com/${h}`;
-  const stages=[{l:"Hook",ci:0,c:"var(--ink3)"},{l:"Reply",ci:1,c:"#00aacc"},{l:"Pivot",ci:2,c:"var(--blue)"},{l:"Loom",ci:13,c:"var(--amber)"},{l:"Call",ci:24,c:"var(--purple)"},{l:"Close",ci:25,c:"var(--green)"},{l:"No Int.",ci:26,c:"var(--red)"},{l:"Unqual.",ci:27,c:"var(--orange)"}];
+  const stages=[{l:"Hook",ci:0,c:"var(--ink3)"},{l:"Reply",ci:1,c:"#00aacc"},{l:"Pivot",ci:2,c:"var(--blue)"},{l:"Req Loom",ci:13,c:"#e6007a"},{l:"Loom",ci:14,c:"var(--amber)"},{l:"Call",ci:25,c:"var(--purple)"},{l:"Close",ci:26,c:"var(--green)"},{l:"No Int.",ci:27,c:"var(--red)"},{l:"Unqual.",ci:28,c:"var(--orange)"}];
   document.getElementById("panel-stages").innerHTML=stages.map(({l,ci,c})=>{
-    const done=!!getRow(h)[ci];const isX=ci===26||ci===27;
+    const done=!!getRow(h)[ci];const isX=ci===27||ci===28;
     return`<div class="sdot" onclick="toggle('${h}',${ci})"><div class="sdot-btn" style="background:${done?c+"18":"var(--off)"};border-color:${done?c:"var(--line)"}"><span style="font-size:11px;font-weight:800;color:${done?c:"var(--ink3)"}">${done?(isX?"&#215;":"&#10003;"):"&#9675;"}</span></div><span class="sdot-label" style="color:${done?c:"var(--ink3)"}">${l}</span></div>`;
   }).join("");
   document.getElementById("panel-pfu").innerHTML=[3,4,5,6,7,8,9,10,11,12].map((ci,i)=>`<div class="fu-item"><div class="ck ${getRow(h)[ci]?"on":""}" onclick="toggle('${h}',${ci})"></div><div class="fu-item-lbl">${FU_LABELS[i]}</div></div>`).join("");
-  document.getElementById("panel-lfu").innerHTML=[14,15,16,17,18,19,20,21,22,23].map((ci,i)=>`<div class="fu-item"><div class="ck ${getRow(h)[ci]?"on":""}" onclick="toggle('${h}',${ci})"></div><div class="fu-item-lbl">${FU_LABELS[i]}</div></div>`).join("");
+  document.getElementById("panel-lfu").innerHTML=[15,16,17,18,19,20,21,22,23,24].map((ci,i)=>`<div class="fu-item"><div class="ck ${getRow(h)[ci]?"on":""}" onclick="toggle('${h}',${ci})"></div><div class="fu-item-lbl">${FU_LABELS[i]}</div></div>`).join("");
   const nm=notes[h]||{};
   document.getElementById("panel-notes").innerHTML=[{l:"Their Reply",f:"reply",ph:"What they said..."},{l:"Gap Identified",f:"gap",ph:"What gap?"},{l:"Pivot Date",f:"pivotDate",ph:"e.g. Apr 1"},{l:"Loom Date",f:"loomDate",ph:"e.g. Apr 3"},{l:"Memo",f:"memo",ph:"Anything else..."}].map(({l,f,ph})=>`<div class="f"><span class="lbl">${l}</span><textarea rows="${f==="memo"?3:2}" placeholder="${ph}" onchange="setNote('${h}','${f}',this.value)">${nm[f]||""}</textarea></div>`).join("");
 }
@@ -740,10 +765,11 @@ function getLiveRates(){
   return{
     r1:s.hs>0?s.hr/s.hs:0,         // hook->reply
     r2:s.hr>0?s.ps/s.hr:0,         // reply->pivot
-    r3:s.ps>0?s.ls/s.ps:0,         // pivot->loom
+    r3:s.ps>0?s.rl/s.ps:0,         // pivot->req loom
+    r3b:s.rl>0?s.ls/s.rl:0,        // req loom->loom
     r4:s.ls>0?s.cb/s.ls:0,         // loom->call
     r5:s.cb>0?s.cl/s.cb:0,         // call->close
-    hs:s.hs,hr:s.hr,ps:s.ps,ls:s.ls,cb:s.cb,cl:s.cl
+    hs:s.hs,hr:s.hr,ps:s.ps,rl:s.rl,ls:s.ls,cb:s.cb,cl:s.cl
   };
 }
 function pct(r){return r>0?(r*100).toFixed(1)+"%":"—";}
@@ -772,7 +798,8 @@ function updatePreds(){
   const rateLabels=[
     {id:"live-r1",rawId:"live-r1-raw",r:rates.r1,a:rates.hs,b:rates.hr},
     {id:"live-r2",rawId:"live-r2-raw",r:rates.r2,a:rates.hr,b:rates.ps},
-    {id:"live-r3",rawId:"live-r3-raw",r:rates.r3,a:rates.ps,b:rates.ls},
+    {id:"live-r3",rawId:"live-r3-raw",r:rates.r3,a:rates.ps,b:rates.rl},
+    {id:"live-r3b",rawId:"live-r3b-raw",r:rates.r3b,a:rates.rl,b:rates.ls},
     {id:"live-r4",rawId:"live-r4-raw",r:rates.r4,a:rates.ls,b:rates.cb},
     {id:"live-r5",rawId:"live-r5-raw",r:rates.r5,a:rates.cb,b:rates.cl},
   ];
@@ -787,13 +814,15 @@ function updatePreds(){
   const total=dms*days;
   const useR1=rates.hs>=5?rates.r1:.16;
   const useR2=rates.hr>=3?rates.r2:.80;
-  const useR3=rates.ps>=3?rates.r3:.15;
+  const useR3=rates.ps>=3?rates.r3:.60;
+  const useR3b=rates.rl>=1?rates.r3b:.80;
   const useR4=rates.ls>=1?rates.r4:.50;
   const useR5=rates.cb>=1?rates.r5:.50;
 
   const projReplies=Math.round(total*useR1);
   const projPivots=Math.round(projReplies*useR2);
-  const projLooms=Math.round(projPivots*useR3);
+  const projReqLooms=Math.round(projPivots*useR3);
+  const projLooms=Math.round(projReqLooms*useR3b);
   const projCalls=Math.round(projLooms*useR4);
   const projCloses=Math.round(projCalls*useR5);
 
@@ -821,8 +850,8 @@ function updatePreds(){
   document.getElementById("day-grid").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<div class="day-box ${i<5?"active":""}"><div class="day-name">${d}</div><div class="day-count">${i<5?dms:0}</div></div>`).join("");
 
   if(typeof Chart!=="undefined"){
-    drawFunnelChart(total,projReplies,projLooms,projCalls,projCloses);
-    drawRevenueChart(dms,setup,clientRev,share,useR1,useR3,useR4,useR5);
+    drawFunnelChart(total,projReplies,projReqLooms,projLooms,projCalls,projCloses);
+    drawRevenueChart(dms,setup,clientRev,share,useR1,useR3*useR3b,useR4,useR5);
     drawRatesChart(rates);
     drawTargetsChart(setup,clientRev,share);
   }
@@ -830,18 +859,18 @@ function updatePreds(){
 
 function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
 
-function drawFunnelChart(total,replies,looms,calls,closes){
+function drawFunnelChart(total,replies,reqLooms,looms,calls,closes){
   destroyChart("funnel");
   const ctx=document.getElementById("chart-funnel");if(!ctx)return;
   const MONO={family:"JetBrains Mono",size:10};
   charts.funnel=new Chart(ctx,{
     type:"bar",
     data:{
-      labels:["DMs Sent","Replies","Looms","Calls","Closed"],
+      labels:["DMs Sent","Replies","Req Looms","Looms","Calls","Closed"],
       datasets:[{
-        data:[total,replies,looms,calls,closes],
-        backgroundColor:["rgba(26,26,255,.1)","rgba(0,204,136,.1)","rgba(255,153,0,.1)","rgba(136,68,255,.1)","rgba(0,204,136,.25)"],
-        borderColor:["rgba(26,26,255,.8)","rgba(0,204,136,.8)","rgba(255,153,0,.8)","rgba(136,68,255,.8)","rgba(0,204,136,1)"],
+        data:[total,replies,reqLooms,looms,calls,closes],
+        backgroundColor:["rgba(26,26,255,.1)","rgba(0,204,136,.1)","rgba(230,0,122,.1)","rgba(255,153,0,.1)","rgba(136,68,255,.1)","rgba(0,204,136,.25)"],
+        borderColor:["rgba(26,26,255,.8)","rgba(0,204,136,.8)","rgba(230,0,122,.8)","rgba(255,153,0,.8)","rgba(136,68,255,.8)","rgba(0,204,136,1)"],
         borderWidth:1.5,borderRadius:6
       }]
     },
@@ -903,9 +932,9 @@ function drawDonutChart(){
   destroyChart("donut");
   const ctx=document.getElementById("chart-donut");if(!ctx)return;
   const s=getStats();
-  const labels=["Hook","Reply","Pivot","Loom","Call","Closed","No Int.","Unqual.","Unsent"];
-  const vals=[s.hs-s.hr,s.hr-s.ps,s.ps-s.ls,s.ls-s.cb,s.cb-s.cl,s.cl,s.ni,s.uq,s.total-s.hs-s.ni-s.uq].map(v=>Math.max(0,v));
-  const colors=["#8888a0","#00aacc","#1a1aff","#ff9900","#8844ff","#00cc88","#ff3355","#ff6600","#e8e8f0"];
+  const labels=["Hook","Reply","Pivot","Req Loom","Loom","Call","Closed","No Int.","Unqual.","Unsent"];
+  const vals=[s.hs-s.hr,s.hr-s.ps,s.ps-s.rl,s.rl-s.ls,s.ls-s.cb,s.cb-s.cl,s.cl,s.ni,s.uq,s.total-s.hs-s.ni-s.uq].map(v=>Math.max(0,v));
+  const colors=["#8888a0","#00aacc","#1a1aff","#e6007a","#ff9900","#8844ff","#00cc88","#ff3355","#ff6600","#e8e8f0"];
   charts.donut=new Chart(ctx,{
     type:"doughnut",
     data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:2,borderColor:"#fff",hoverBorderWidth:0}]},
@@ -946,9 +975,9 @@ function drawRatesChart(rates){
   destroyChart("rates");
   const ctx=document.getElementById("chart-rates");if(!ctx)return;
   const MONO={family:"JetBrains Mono",size:10};
-  const labels=["Hook→Reply","Reply→Pivot","Pivot→Loom","Loom→Call","Call→Close"];
-  const benchmarks=[16,80,15,50,50];
-  const actual=[rates.r1,rates.r2,rates.r3,rates.r4,rates.r5].map(r=>+(r*100).toFixed(1));
+  const labels=["Hook→Reply","Reply→Pivot","Pivot→ReqLoom","ReqLoom→Loom","Loom→Call","Call→Close"];
+  const benchmarks=[16,80,60,80,50,50];
+  const actual=[rates.r1,rates.r2,rates.r3,rates.r3b,rates.r4,rates.r5].map(r=>+(r*100).toFixed(1));
   charts.rates=new Chart(ctx,{
     type:"bar",
     data:{
@@ -1024,3 +1053,4 @@ setTimeout(()=>{drawDonutChart();drawNicheChart();drawRatesChart(getLiveRates())
 </script>
 </body>
 </html>
+
