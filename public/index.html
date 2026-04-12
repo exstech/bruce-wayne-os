@@ -625,7 +625,7 @@ function renderDashboard(){
     [{l:"Hook",v:s.hs,c:"var(--blue)"},{l:"Reply",v:s.hr,c:"var(--green)"},{l:"Pivot",v:s.ps,c:"var(--purple)"},{l:"Req Loom",v:s.rl,c:"#e6007a"},{l:"Loom",v:s.ls,c:"var(--amber)"},{l:"Call",v:s.cb,c:"var(--red)"},{l:"Close",v:s.cl,c:"var(--green)"}]
     .map(row=>`<div class="funnel-item"><div class="funnel-header"><span class="funnel-name">${row.l}</span><span class="funnel-num">${row.v}</span></div><div class="funnel-track"><div class="funnel-fill" style="width:${s.total>0?row.v/s.total*100:0}%;background:${row.c}"></div></div></div>`).join("");
   document.getElementById("bench-rows").innerHTML=
-    [{s:"Hook to Reply",r:s.hs?s.hr/s.hs:0,t:.15,n:"Target 15%"},{s:"Pivot to Req Loom",r:s.ps?s.rl/s.ps:0,t:.6,n:"Target 60%"},{s:"Req Loom to Loom",r:s.rl?s.ls/s.rl:0,t:.8,n:"Target 80%"},{s:"Loom to Call",r:s.ls?s.cb/s.ls:0,t:.5,n:"Target 50%"},{s:"Call to Close",r:s.cb?s.cl/s.cb:0,t:.5,n:"Target 50%"}]
+    [{s:"Hook to Reply",r:s.hs?s.hr/s.hs:0,t:.15,n:"Target 15%"},{s:"Pivot to Req Loom",r:s.ps?s.rl/s.ps:0,t:.3,n:"Target 30%"},{s:"Req Loom to Loom",r:s.rl?s.ls/s.rl:0,t:.8,n:"Target 80%"},{s:"Loom to Call",r:s.ls?s.cb/s.ls:0,t:.5,n:"Target 50%"},{s:"Call to Close",r:s.cb?s.cl/s.cb:0,t:.5,n:"Target 50%"}]
     .map(b=>{const clr=!b.r?"rgba(255,255,255,.25)":b.r>=b.t?"#00cc88":b.r>=b.t*.6?"#ff9900":"#ff3355";return`<div class="bench-item"><div class="bench-header"><span class="bench-label">${b.s}</span><span class="bench-val" style="color:${clr}">${b.r?(b.r*100).toFixed(1)+"%":"—"}</span></div><div class="bench-track"><div class="bench-fill" style="width:${b.r?Math.min(b.r/b.t*100,100):0}%;background:${clr}"></div></div><div class="bench-target">${b.n}</div></div>`;}).join("");
   const fu=getFollowups();
   document.getElementById("action-list").innerHTML=
@@ -814,7 +814,7 @@ function updatePreds(){
   const total=dms*days;
   const useR1=rates.hs>=5?rates.r1:.16;
   const useR2=rates.hr>=3?rates.r2:.80;
-  const useR3=rates.ps>=3?rates.r3:.60;
+  const useR3=rates.ps>=3?rates.r3:.30;
   const useR3b=rates.rl>=1?rates.r3b:.80;
   const useR4=rates.ls>=1?rates.r4:.50;
   const useR5=rates.cb>=1?rates.r5:.50;
@@ -976,7 +976,7 @@ function drawRatesChart(rates){
   const ctx=document.getElementById("chart-rates");if(!ctx)return;
   const MONO={family:"JetBrains Mono",size:10};
   const labels=["Hook→Reply","Reply→Pivot","Pivot→ReqLoom","ReqLoom→Loom","Loom→Call","Call→Close"];
-  const benchmarks=[16,80,60,80,50,50];
+  const benchmarks=[16,80,30,80,50,50];
   const actual=[rates.r1,rates.r2,rates.r3,rates.r3b,rates.r4,rates.r5].map(r=>+(r*100).toFixed(1));
   charts.rates=new Chart(ctx,{
     type:"bar",
